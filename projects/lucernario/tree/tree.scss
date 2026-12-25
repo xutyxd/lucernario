@@ -1,0 +1,62 @@
+@use '../styles/mixins' as lc;
+
+.lc-tree {
+  display: block;
+  color: var(--lc-on-surface);
+  @include lc.type(body-md);
+}
+
+.lc-tree-node {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding-inline-end: 12px;
+  border-radius: var(--lc-radius-sm);
+  outline: none;
+  --lc-icon-size: 20px;
+
+  &:focus-visible {
+    box-shadow: inset 0 0 0 2px var(--lc-focus);
+  }
+
+  &--disabled {
+    @include lc.disabled;
+  }
+
+  // Leaf nodes line up with the text of expandable ones (toggle button width).
+  &:not([aria-expanded]) {
+    padding-inline-start: 38px;
+  }
+}
+
+.lc-nested-tree-node {
+  display: block;
+  min-height: 0;
+  padding: 0;
+
+  > .lc-tree-node__row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 40px;
+  }
+
+  [lcTreeNodeOutlet],
+  .lc-tree-node__group {
+    padding-inline-start: 26px;
+  }
+}
+
+.lc-tree-chevron {
+  transition: transform var(--lc-motion-switch);
+
+  [aria-expanded='true'] > .lc-tree-node-toggle > &,
+  [aria-expanded='true'] > .lc-tree-node__row > .lc-tree-node-toggle > & {
+    transform: rotate(90deg);
+  }
+}
+
+[dir='rtl'] .lc-tree-chevron {
+  transform: scaleX(-1);
+}

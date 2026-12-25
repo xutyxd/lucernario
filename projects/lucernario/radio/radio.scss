@@ -1,0 +1,74 @@
+@use '../styles/mixins' as lc;
+
+.lc-radio-group {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  &--horizontal {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+}
+
+.lc-radio {
+  display: inline-flex;
+  color: var(--lc-on-surface);
+}
+
+.lc-radio__container {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  cursor: pointer;
+  @include lc.type(body-md);
+
+  .lc-radio--disabled & {
+    @include lc.disabled;
+  }
+}
+
+.lc-radio__ring {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  @include lc.check-box;
+  border-radius: 50%;
+
+  .lc-radio--checked & {
+    @include lc.check-on(var(--lc-c));
+  }
+
+  &:has(.lc-radio__input:focus-visible) {
+    outline: 2px solid var(--lc-focus);
+    outline-offset: 2px;
+  }
+}
+
+.lc-radio__input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+.lc-radio__dot {
+  @include lc.dot;
+  background: var(--lc-c-on);
+  transform: scale(0);
+  transition: transform var(--lc-motion-switch);
+  pointer-events: none;
+
+  .lc-radio--checked & {
+    transform: scale(1);
+  }
+}
+
+.lc-radio__label:empty {
+  display: none;
+}

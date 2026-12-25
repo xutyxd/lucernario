@@ -1,0 +1,54 @@
+@use '../styles/mixins' as lc;
+
+.lc-select {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--lc-space-sm);
+  min-width: 0;
+  min-height: inherit;
+  padding: var(--lc-space-sm) 0;
+  box-sizing: border-box;
+  color: var(--lc-on-surface);
+  @include lc.type(body-md);
+  cursor: pointer;
+  outline: none;
+  user-select: none;
+
+  &--disabled {
+    cursor: not-allowed;
+  }
+
+  &--standalone {
+    min-height: 44px;
+    padding: 0 12px 0 var(--lc-space-md);
+    border-radius: var(--lc-radius);
+    @include lc.inset;
+
+    &:focus-visible {
+      @include lc.field-focus;
+    }
+  }
+}
+
+.lc-select__value {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lc-select__placeholder {
+  color: var(--lc-on-surface-variant);
+}
+
+.lc-select__arrow {
+  margin-inline-end: -4px;
+  color: var(--lc-on-surface-variant);
+  transition: transform var(--lc-motion-switch);
+
+  .lc-select--open & {
+    transform: rotate(180deg);
+  }
+}

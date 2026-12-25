@@ -1,0 +1,100 @@
+@use '../styles/mixins' as lc;
+
+.lc-dot {
+  @include lc.dot;
+  background: var(--lc-c-accent);
+  // The halo is the light the dot gives off.
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--lc-c-accent) 28%, transparent);
+}
+
+.lc-dot--off {
+  background: var(--lc-outline);
+  box-shadow: none;
+}
+
+.lc-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+  box-sizing: border-box;
+  min-height: 26px;
+  padding: 3px 11px;
+  border-radius: var(--lc-radius-full);
+  background: var(--lc-c-container);
+  color: var(--lc-c-on-container);
+  @include lc.type(label-md);
+  @include lc.tabular;
+  vertical-align: middle;
+  white-space: nowrap;
+
+  .lc-dot {
+    width: 7px;
+    height: 7px;
+    box-shadow: none;
+  }
+}
+
+.lc-badge__label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.lc-badge-host {
+  position: relative;
+}
+
+.lc-badge-indicator {
+  position: absolute;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 19px;
+  height: 19px;
+  box-sizing: border-box;
+  padding: 0 5px;
+  border-radius: var(--lc-radius-full);
+  background: var(--lc-c);
+  color: var(--lc-c-on);
+  font: 500 11px/1 var(--lc-font-body);
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+
+  &--above {
+    top: -5px;
+  }
+  &--below {
+    bottom: -5px;
+  }
+  &--after {
+    inset-inline-end: -5px;
+  }
+  &--before {
+    inset-inline-start: -5px;
+  }
+
+  &--dot {
+    min-width: 0;
+    width: 10px;
+    height: 10px;
+    padding: 0;
+    background: var(--lc-c-accent);
+    &.lc-badge-indicator--above {
+      top: 0;
+    }
+    &.lc-badge-indicator--below {
+      bottom: 0;
+    }
+    &.lc-badge-indicator--after {
+      inset-inline-end: 0;
+    }
+    &.lc-badge-indicator--before {
+      inset-inline-start: 0;
+    }
+  }
+
+  &--hidden {
+    display: none;
+  }
+}

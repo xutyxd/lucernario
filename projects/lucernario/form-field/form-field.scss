@@ -1,0 +1,221 @@
+@use '../styles/mixins' as lc;
+
+.lc-form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  text-align: start;
+
+  [hidden] {
+    display: none !important;
+  }
+}
+
+.lc-form-field__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--lc-space-sm);
+  min-height: 19px;
+}
+
+.lc-form-field__label {
+  @include lc.caption;
+  cursor: default;
+
+  .lc-form-field--invalid & {
+    color: var(--lc-error);
+  }
+  .lc-form-field--disabled & {
+    opacity: 0.6;
+  }
+}
+
+.lc-form-field__required {
+  margin-inline-start: 2px;
+  color: var(--lc-error);
+}
+
+[lcLabelAside] {
+  @include lc.type(body-sm);
+  color: var(--lc-secondary);
+  text-decoration: none;
+
+  &:is(a, button):hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+
+.lc-form-field__row {
+  display: flex;
+  align-items: stretch;
+  gap: 6px;
+}
+
+.lc-form-field__box {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  min-height: 44px;
+  box-sizing: border-box;
+  padding: 0 var(--lc-space-md);
+  border-radius: var(--lc-radius);
+  @include lc.inset;
+  color: var(--lc-on-surface);
+  cursor: text;
+  transition:
+    box-shadow var(--lc-motion-press),
+    background-color var(--lc-motion-press);
+
+  &:hover {
+    box-shadow: inset 0 0 0 1px var(--lc-outline);
+  }
+
+  .lc-form-field--invalid & {
+    box-shadow: inset 0 0 0 1.5px var(--lc-error-accent);
+  }
+
+  .lc-form-field--focused & {
+    background: var(--lc-soft);
+    @include lc.field-focus;
+  }
+
+  .lc-form-field--invalid.lc-form-field--focused & {
+    @include lc.field-focus(
+      var(--lc-error),
+      color-mix(in oklab, var(--lc-error-accent) 26%, transparent)
+    );
+  }
+
+  .lc-form-field--disabled & {
+    @include lc.disabled;
+  }
+
+  .lc-form-field--bare & {
+    padding: 0;
+    background: none;
+    box-shadow: none;
+    min-height: 0;
+    cursor: default;
+  }
+
+  // Prefix / suffix glyphs and text.
+  > [lcPrefix],
+  > [lcSuffix] {
+    flex: none;
+    color: var(--lc-on-surface-variant);
+    --lc-icon-size: 20px;
+  }
+
+  > .lc-button--icon[lcSuffix],
+  > .lc-button--icon[lcPrefix],
+  > [lcSuffix] > .lc-button--icon,
+  > [lcPrefix] > .lc-button--icon {
+    width: 32px;
+    height: 32px;
+    margin-inline: -8px;
+  }
+}
+
+.lc-form-field__infix {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  min-width: 0;
+  min-height: inherit;
+}
+
+.lc-form-field--bare .lc-form-field__infix {
+  display: block;
+}
+
+[lcFieldAction].lc-button--icon {
+  width: 44px;
+  height: auto;
+  min-height: 44px;
+  border-radius: var(--lc-radius);
+}
+
+.lc-form-field__subscript {
+  @include lc.type(body-sm);
+}
+
+.lc-hint {
+  display: block;
+  color: var(--lc-on-surface-variant);
+
+  &--end {
+    text-align: end;
+  }
+}
+
+.lc-form-field__hints {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--lc-space-sm);
+
+  .lc-hint--end {
+    margin-inline-start: auto;
+  }
+}
+
+.lc-error {
+  display: block;
+  color: var(--lc-error);
+}
+
+// Native controls inside the field.
+.lc-input {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 11px 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: inherit;
+  @include lc.type(body-md);
+  caret-color: var(--lc-focus);
+
+  &::placeholder {
+    color: var(--lc-on-surface-variant);
+    opacity: 1;
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+  }
+
+  &:-webkit-autofill {
+    -webkit-text-fill-color: var(--lc-on-surface);
+    transition: background-color 9999s;
+  }
+
+  &--mono {
+    @include lc.type(code-sm);
+  }
+}
+
+textarea.lc-input {
+  resize: vertical;
+  min-height: 84px;
+}
+
+// Inputs used outside of a form field keep the same box.
+.lc-input--standalone {
+  min-height: 44px;
+  padding: 11px var(--lc-space-md);
+  border-radius: var(--lc-radius);
+  @include lc.inset;
+
+  &:focus {
+    background: var(--lc-soft);
+    @include lc.field-focus;
+  }
+}

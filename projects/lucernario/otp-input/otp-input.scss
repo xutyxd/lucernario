@@ -1,0 +1,52 @@
+@use '../styles/mixins' as lc;
+
+.lc-otp-input {
+  display: flex;
+  align-items: center;
+  gap: var(--lc-space-sm);
+  box-sizing: border-box;
+  width: fit-content;
+  max-width: 100%;
+
+  &--disabled {
+    @include lc.disabled;
+  }
+}
+
+.lc-otp-input__cell {
+  width: 44px;
+  min-width: 0;
+  height: 54px;
+  box-sizing: border-box;
+  padding: 0;
+  border: 0;
+  border-radius: 14px;
+  @include lc.inset;
+  color: var(--lc-on-surface);
+  text-align: center;
+  @include lc.type(headline-md);
+  @include lc.tabular;
+  caret-color: transparent;
+  outline: none;
+  transition:
+    background-color var(--lc-motion-press),
+    box-shadow var(--lc-motion-press);
+
+  .lc-otp-input--invalid & {
+    box-shadow: inset 0 0 0 1.5px var(--lc-error-accent);
+  }
+
+  &:focus {
+    background: var(--lc-soft);
+    @include lc.field-focus;
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+  }
+}
+
+.lc-otp-input__separator {
+  @include lc.type(headline-md);
+  color: var(--lc-on-surface-variant);
+}

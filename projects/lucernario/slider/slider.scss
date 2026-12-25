@@ -1,0 +1,148 @@
+@use '../styles/mixins' as lc;
+
+$thumb: 22px;
+
+@mixin _thumb {
+  box-sizing: border-box;
+  width: $thumb;
+  height: $thumb;
+  border: 0;
+  border-radius: 50%;
+  // A drop of light in a white bead.
+  background:
+    radial-gradient(circle, var(--lc-c-accent) 0 3.5px, transparent 4.5px),
+    #fff;
+  box-shadow:
+    0 0 0 1px light-dark(rgb(50 85 130 / 0.14), transparent),
+    0 4px 10px -3px var(--lc-shadow-tint);
+  cursor: grab;
+  transition: box-shadow var(--lc-motion-press);
+}
+
+@mixin _thumb-lit {
+  box-shadow:
+    0 0 0 1px light-dark(rgb(50 85 130 / 0.14), transparent),
+    0 0 0 7px color-mix(in oklab, var(--lc-c-accent) 26%, transparent);
+}
+
+@mixin _thumb-focus {
+  outline: 2px solid var(--lc-focus);
+  outline-offset: 2px;
+}
+
+.lc-slider {
+  display: flex;
+  align-items: center;
+  gap: var(--lc-space-md);
+  min-width: 120px;
+
+  &--disabled {
+    @include lc.disabled;
+  }
+}
+
+.lc-slider__track {
+  position: relative;
+  flex: 1;
+  height: $thumb + 8px;
+  display: flex;
+  align-items: center;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    height: 6px;
+    border-radius: 3px;
+    background: var(--lc-surface-container-high);
+  }
+}
+
+.lc-slider__fill {
+  position: absolute;
+  inset-inline-start: 0;
+  height: 6px;
+  width: calc((100% - #{$thumb}) * var(--lc-slider-percent) + #{$thumb * 0.5});
+  border-radius: 3px;
+  background: var(--lc-c-accent);
+  pointer-events: none;
+}
+
+.lc-slider__ticks {
+  position: absolute;
+  inset-inline: $thumb * 0.5 - 1px;
+  top: calc(50% + 9px);
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.lc-slider__tick {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--lc-outline);
+}
+
+.lc-slider__input {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  background: transparent;
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+
+  &::-webkit-slider-runnable-track {
+    height: 100%;
+    background: transparent;
+  }
+  &::-moz-range-track {
+    background: transparent;
+  }
+
+  &::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    margin-top: 4px;
+    @include _thumb;
+  }
+  &::-moz-range-thumb {
+    @include _thumb;
+  }
+
+  &:hover:not(:disabled)::-webkit-slider-thumb {
+    @include _thumb-lit;
+  }
+  &:hover:not(:disabled)::-moz-range-thumb {
+    @include _thumb-lit;
+  }
+  &:active::-webkit-slider-thumb {
+    cursor: grabbing;
+  }
+  &:active::-moz-range-thumb {
+    cursor: grabbing;
+  }
+
+  &:focus-visible {
+    outline: none;
+    &::-webkit-slider-thumb {
+      @include _thumb-focus;
+    }
+    &::-moz-range-thumb {
+      @include _thumb-focus;
+    }
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+  }
+}
+
+.lc-slider__value {
+  min-width: 4ch;
+  @include lc.type(label-lg);
+  @include lc.tabular;
+  text-align: end;
+  color: var(--lc-on-surface);
+}

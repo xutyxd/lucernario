@@ -1,0 +1,41 @@
+@use '../styles/mixins' as lc;
+
+.lc-paginator {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--lc-space-sm) var(--lc-space-lg);
+  padding: var(--lc-space-sm) var(--lc-space-md);
+  color: var(--lc-on-surface-variant);
+}
+
+.lc-paginator__size {
+  display: flex;
+  align-items: center;
+  gap: var(--lc-space-sm);
+}
+
+.lc-paginator__label {
+  @include lc.caption;
+}
+
+.lc-paginator__select.lc-select--standalone {
+  flex: none;
+  width: 88px;
+  min-height: 36px;
+  border-radius: var(--lc-radius-sm);
+  @include lc.type(body-sm);
+  @include lc.tabular;
+}
+
+.lc-paginator__range {
+  @include lc.type(body-sm);
+  @include lc.tabular;
+  color: var(--lc-on-surface);
+}
+
+.lc-paginator__nav {
+  display: flex;
+  gap: 2px;
+}

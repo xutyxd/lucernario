@@ -1,0 +1,96 @@
+@use '../styles/mixins' as lc;
+
+.lc-drop-target--over:not(.lc-dropzone) {
+  outline: 2px solid var(--lc-focus);
+  outline-offset: -8px;
+  border-radius: var(--lc-radius-lg);
+}
+
+.lc-dropzone {
+  display: block;
+}
+
+.lc-dropzone__area {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 168px;
+  box-sizing: border-box;
+  padding: var(--lc-space-lg);
+  border-radius: var(--lc-radius-lg);
+  // Light from above, waiting. It turns up when files come near.
+  background:
+    linear-gradient(180deg, color-mix(in oklab, var(--lc-hue-sky) 16%, transparent), transparent 80%),
+    var(--lc-surface-container-low);
+  box-shadow: inset 0 0 0 1px var(--lc-outline-variant);
+  color: var(--lc-on-surface-variant);
+  @include lc.type(body-sm);
+  text-align: center;
+  cursor: pointer;
+  transition: box-shadow var(--lc-motion-switch);
+  --lc-icon-size: 30px;
+
+  // The stronger light is a layer, because gradients cannot be animated.
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(
+      180deg,
+      color-mix(in oklab, var(--lc-hue-sky) 60%, transparent),
+      color-mix(in oklab, var(--lc-hue-mauve) 18%, transparent)
+    );
+    opacity: 0;
+    transition: opacity var(--lc-motion-switch);
+    pointer-events: none;
+  }
+
+  > :not(.lc-dropzone__input) {
+    position: relative;
+  }
+
+  > strong {
+    @include lc.type(title-md);
+    color: var(--lc-on-surface);
+  }
+
+  &:hover {
+    box-shadow: inset 0 0 0 1px var(--lc-outline);
+  }
+
+  &:has(.lc-dropzone__input:focus-visible) {
+    outline: 2px solid var(--lc-focus);
+    outline-offset: 2px;
+  }
+
+  .lc-drop-target--over > & {
+    box-shadow: inset 0 0 0 1.5px var(--lc-focus);
+    &::before {
+      opacity: 1;
+    }
+  }
+
+  .lc-dropzone--disabled & {
+    @include lc.disabled;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &,
+    &::before {
+      transition: none;
+    }
+  }
+}
+
+.lc-dropzone__input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: inherit;
+}

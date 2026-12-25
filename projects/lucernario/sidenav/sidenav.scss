@@ -1,0 +1,108 @@
+@use '../styles/mixins' as lc;
+
+.lc-sidenav-container {
+  --lc-sidenav-width: 280px;
+  position: relative;
+  display: block;
+  overflow: hidden;
+  min-height: 100%;
+  box-sizing: border-box;
+}
+
+.lc-sidenav {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  z-index: 3;
+  width: var(--lc-sidenav-width);
+  max-width: calc(100% - 56px);
+  box-sizing: border-box;
+  background: var(--lc-surface-container);
+  color: var(--lc-on-surface);
+  transform: translateX(-100%);
+  visibility: hidden;
+  transition:
+    transform var(--lc-motion-switch),
+    visibility 0s var(--lc-motion-switch);
+  outline: none;
+
+  &--end {
+    inset-inline: auto 0;
+    transform: translateX(100%);
+  }
+
+  &--opened {
+    transform: none;
+    visibility: visible;
+    transition: transform var(--lc-motion-switch);
+  }
+
+  // Over the content it floats, so it is opal.
+  &--over {
+    z-index: 4;
+    @include lc.opal;
+    border-radius: 0 var(--lc-radius-lg) var(--lc-radius-lg) 0;
+
+    &.lc-sidenav--end {
+      border-radius: var(--lc-radius-lg) 0 0 var(--lc-radius-lg);
+    }
+  }
+}
+
+[dir='rtl'] .lc-sidenav {
+  transform: translateX(100%);
+  &--end {
+    transform: translateX(-100%);
+  }
+  &--opened {
+    transform: none;
+  }
+  &--over {
+    border-radius: var(--lc-radius-lg) 0 0 var(--lc-radius-lg);
+    &.lc-sidenav--end {
+      border-radius: 0 var(--lc-radius-lg) var(--lc-radius-lg) 0;
+    }
+  }
+}
+
+.lc-sidenav__inner {
+  height: 100%;
+  overflow: auto;
+}
+
+.lc-sidenav-content {
+  position: relative;
+  z-index: 1;
+  display: block;
+  height: 100%;
+  overflow: auto;
+  margin-inline-start: var(--lc-sidenav-push-start, 0);
+  margin-inline-end: var(--lc-sidenav-push-end, 0);
+  transition: margin var(--lc-motion-switch);
+}
+
+.lc-sidenav-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: var(--lc-scrim);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity var(--lc-motion-switch),
+    visibility 0s var(--lc-motion-switch);
+
+  &--visible {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity var(--lc-motion-switch);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lc-sidenav,
+  .lc-sidenav-content,
+  .lc-sidenav-scrim {
+    transition: none;
+  }
+}

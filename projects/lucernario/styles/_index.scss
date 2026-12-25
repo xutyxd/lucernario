@@ -1,0 +1,56 @@
+// Public Sass API of Lucernario.
+//
+//   @use '@xutyxd/lucernario' as lc;
+//   @include lc.theme();            // tokens + base styles (same as theme.css)
+//   .my-thing { @include lc.pane; @include lc.type(body-md); }
+@use '@angular/cdk';
+@use 'tokens';
+@forward 'mixins';
+@forward 'tokens' show tokens, $type-names, $hues, $roles;
+@use 'mixins';
+
+/// Everything an app needs: CDK structural styles, tokens, typography helpers and base styles.
+@mixin theme($base: true) {
+  @include cdk.overlay();
+  @include cdk.a11y-visually-hidden();
+  @include cdk.text-field-autosize();
+  @include tokens.tokens();
+
+  // Typography helpers: <h1 class="lc-headline-lg">.
+  @each $name in tokens.$type-names {
+    .lc-#{$name} {
+      @include mixins.type($name);
+    }
+  }
+  .lc-caption {
+    @include mixins.caption;
+  }
+  .lc-tabular {
+    @include mixins.tabular;
+  }
+
+  @keyframes lc-panel-in {
+    from {
+      opacity: 0;
+      transform: translateY(-4px) scale(0.985);
+    }
+  }
+
+  // Scrim used by modal overlays.
+  .lc-overlay-scrim {
+    background: var(--lc-scrim);
+  }
+
+  @if $base {
+    :where(body) {
+      margin: 0;
+      background: var(--lc-sky) no-repeat, var(--lc-background);
+      color: var(--lc-on-background);
+      @include mixins.type(body-md);
+      -webkit-font-smoothing: antialiased;
+    }
+    :where(code, kbd, samp, pre) {
+      font-family: var(--lc-font-code);
+    }
+  }
+}

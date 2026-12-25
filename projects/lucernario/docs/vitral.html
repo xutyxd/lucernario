@@ -1,0 +1,107 @@
+<div class="vitral" lcDropTarget (filesDropped)="count.set(count() + $event.length)">
+  <lc-toolbar class="vitral__bar">
+    <span lcToolbarBrand><lc-sheets size="sm" [all]="[['water'], ['honey']]" /> Vitral</span>
+    <lc-form-field class="vitral__search">
+      <lc-icon lcPrefix>search</lc-icon>
+      <input lcInput aria-label="Search" placeholder="Search by name, tag or camera" />
+    </lc-form-field>
+    <span lcToolbarSpacer></span>
+    <button lc-button><lc-icon>create_new_folder</lc-icon> New folder</button>
+    <button lc-button="filled"><lc-icon>upload</lc-icon> Upload</button>
+    <button lc-icon-button="text" aria-label="Account" [lcMenuTriggerFor]="account"><lc-icon>account_circle</lc-icon></button>
+    <ng-template #account>
+      <lc-menu>
+        <button lc-menu-item><lc-icon>tune</lc-icon> Preferences</button>
+        <button lc-menu-item><lc-icon>delete</lc-icon> Trash <span lcMenuItemMeta>12</span></button>
+        <lc-divider />
+        <button lc-menu-item><lc-icon>logout</lc-icon> Sign out</button>
+      </lc-menu>
+    </ng-template>
+  </lc-toolbar>
+
+  <main class="vitral__main">
+    <section class="vitral__files">
+      <h1 class="lc-display-lg">Root</h1>
+      <p class="lc-body-md vitral__muted">6 folders and {{ count() }} unclassified files</p>
+
+      <lc-tag-set class="vitral__tags" role="group" aria-label="Filter by tag">
+        @for (tag of tags; track tag.name) {
+          <button lc-tag [hue]="tag.hue" [selected]="picked().has(tag.name)" (click)="pick(tag.name)">{{ tag.name }}</button>
+        }
+      </lc-tag-set>
+
+      <div class="vitral__folders">
+        @for (folder of folders; track folder.name) {
+          <a lc-folder href="#" [name]="folder.name" [count]="folder.count" [description]="folder.rule"
+            [all]="folder.all" [none]="folder.none" (click)="$event.preventDefault()"></a>
+        }
+      </div>
+
+      <h2 class="lc-headline-md">Unclassified</h2>
+      <div class="lc-table-container">
+        <table lc-table [dataSource]="files" interactive>
+          <ng-container lcColumnDef="name">
+            <th lc-header-cell *lcHeaderCellDef>Name</th>
+            <td lc-cell *lcCellDef="let file"><span class="vitral__name"><lc-icon>{{ file.icon }}</lc-icon> {{ file.name }}</span></td>
+          </ng-container>
+          <ng-container lcColumnDef="tags">
+            <th lc-header-cell *lcHeaderCellDef>Tags</th>
+            <td lc-cell *lcCellDef="let file" class="lc-cell--muted">
+              <lc-tag-set>
+                @for (tag of file.tags; track tag.name) {
+                  <lc-tag size="sm" [hue]="tag.hue">{{ tag.name }}</lc-tag>
+                } @empty { No tags }
+              </lc-tag-set>
+            </td>
+          </ng-container>
+          <ng-container lcColumnDef="size">
+            <th lc-header-cell *lcHeaderCellDef class="lc-cell--end">Size</th>
+            <td lc-cell *lcCellDef="let file" class="lc-cell--muted lc-cell--end">{{ file.size }}</td>
+          </ng-container>
+          <tr lc-header-row *lcHeaderRowDef="columns"></tr>
+          <tr lc-row *lcRowDef="let row; columns: columns" [class.lc-row--selected]="row === files[0]"></tr>
+        </table>
+      </div>
+    </section>
+
+    <aside class="vitral__aside">
+      <lc-card>
+        <lc-card-content>
+          <div>
+            <h3 class="lc-title-md">Uploading</h3>
+            <p class="lc-body-sm vitral__muted">Marta and Leo, final cut.mov</p>
+          </div>
+          <lc-parts [total]="320" [done]="done" [active]="active" aria-label="Marta and Leo, final cut.mov" />
+          <div class="vitral__line lc-caption"><span>3.3 of 5.0 GB</span><span>50 Mb/s</span></div>
+        </lc-card-content>
+      </lc-card>
+
+      <lc-card>
+        <lc-card-content>
+          <h3 class="lc-title-md">Prepare file</h3>
+          <lc-form-field>
+            <lc-label>Name</lc-label>
+            <input lcInput value="Sunset in Naoshima" />
+          </lc-form-field>
+          <div>
+            <p class="lc-caption vitral__label">Tags</p>
+            <lc-tag-set>
+              @for (tag of tags.slice(0, 4); track tag.name) {
+                <lc-tag size="sm" removable [hue]="tag.hue">{{ tag.name }}</lc-tag>
+              }
+            </lc-tag-set>
+          </div>
+          <p class="lc-body-sm vitral__muted">It will show up in <b>Travel</b> and <b>Japan 2026</b></p>
+          <lc-checkbox [checked]="true">Remove the location of the photo</lc-checkbox>
+          <lc-slide-toggle [checked]="true">Tell me when it is done</lc-slide-toggle>
+        </lc-card-content>
+        <lc-card-actions>
+          <button lc-button>Later</button>
+          <button lc-button="filled">Save</button>
+        </lc-card-actions>
+      </lc-card>
+
+      <lc-alert color="tertiary" icon="info">There is no room for two copies. It will be saved straight to disk.</lc-alert>
+    </aside>
+  </main>
+</div>

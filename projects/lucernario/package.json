@@ -1,0 +1,57 @@
+{
+  "name": "@xutyxd/lucernario",
+  "version": "0.0.0-development",
+  "description": "Angular component library on top of @angular/cdk, made of soft light and milky glass: tokens, light and dark themes, and components for files, tags and transfers.",
+  "author": "Xuty",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/xutyxd/lucernario.git"
+  },
+  "homepage": "https://xutyxd.github.io/lucernario/",
+  "bugs": {
+    "url": "https://github.com/xutyxd/lucernario/issues"
+  },
+  "keywords": [
+    "angular",
+    "angular-cdk",
+    "cdk",
+    "components",
+    "design-system",
+    "ui",
+    "glass",
+    "file-manager",
+    "lucernario"
+  ],
+  "peerDependencies": {
+    "@angular/cdk": "^22.0.0",
+    "@angular/common": "^22.0.0",
+    "@angular/core": "^22.0.0",
+    "@angular/forms": "^22.0.0",
+    "rxjs": "^7.4.0"
+  },
+  "dependencies": {
+    "tslib": "^2.3.0"
+  },
+  "exports": {
+    ".": {
+      "sass": "./_index.scss"
+    },
+    "./theme.css": {
+      "style": "./theme.css",
+      "default": "./theme.css"
+    },
+    "./fonts.css": {
+      "style": "./fonts/fonts.css",
+      "default": "./fonts/fonts.css"
+    },
+    "./fonts/*": "./fonts/*"
+  },
+  "sideEffects": [
+    "*.css",
+    "*.scss"
+  ],
+  "publishConfig": {
+    "access": "public"
+  }
+}

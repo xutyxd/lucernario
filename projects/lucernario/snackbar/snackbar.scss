@@ -1,0 +1,50 @@
+@use '../styles/mixins' as lc;
+
+.lc-snack-bar {
+  max-width: min(560px, calc(100vw - 32px));
+  animation: lc-snack-in var(--lc-motion-switch) both;
+}
+
+.lc-simple-snack-bar,
+.lc-snack-bar > * {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 52px;
+  box-sizing: border-box;
+  padding: 5px 8px 5px 20px;
+  @include lc.opal;
+  border-radius: 26px;
+}
+
+.lc-snack-bar__dot {
+  @include lc.dot;
+  background: var(--lc-c-accent);
+  box-shadow: 0 0 0 4px color-mix(in oklab, var(--lc-c-accent) 30%, transparent);
+}
+
+.lc-snack-bar__icon {
+  flex: none;
+  color: var(--lc-c);
+  --lc-icon-size: 20px;
+}
+
+.lc-snack-bar__message {
+  flex: 1;
+  padding-block: 6px;
+  padding-inline-end: 12px;
+  @include lc.type(body-md);
+}
+
+@keyframes lc-snack-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.97);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lc-snack-bar {
+    animation: none;
+  }
+}

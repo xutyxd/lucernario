@@ -1,0 +1,74 @@
+@use '../styles/mixins' as lc;
+
+.lc-checkbox {
+  display: inline-flex;
+  vertical-align: middle;
+  color: var(--lc-on-surface);
+}
+
+.lc-checkbox__container {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  cursor: pointer;
+  @include lc.type(body-md);
+
+  .lc-checkbox--before & {
+    flex-direction: row-reverse;
+  }
+  .lc-checkbox--disabled & {
+    @include lc.disabled;
+  }
+}
+
+.lc-checkbox__box {
+  position: relative;
+  display: inline-flex;
+  @include lc.check-box;
+
+  .lc-checkbox--checked & {
+    @include lc.check-on(var(--lc-c));
+  }
+
+  &:has(.lc-checkbox__input:focus-visible) {
+    outline: 2px solid var(--lc-focus);
+    outline-offset: 2px;
+  }
+}
+
+.lc-checkbox__input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+.lc-checkbox__mark {
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: var(--lc-c-on);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  // Every mark is shorter than 16, so the dash can draw it from nothing.
+  stroke-dasharray: 16;
+  stroke-dashoffset: 16;
+  transition: stroke-dashoffset var(--lc-motion-switch);
+  pointer-events: none;
+
+  .lc-checkbox--checked & {
+    stroke-dashoffset: 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+.lc-checkbox__label:empty {
+  display: none;
+}

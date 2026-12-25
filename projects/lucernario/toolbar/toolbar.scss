@@ -1,0 +1,46 @@
+@use '../styles/mixins' as lc;
+
+.lc-toolbar {
+  display: block;
+  box-sizing: border-box;
+  padding: var(--lc-space-md) var(--lc-space-xl);
+  color: var(--lc-on-surface);
+
+  &--footer {
+    @include lc.caption;
+  }
+}
+
+.lc-toolbar__inner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: var(--lc-toolbar-max-width, none);
+  margin-inline: auto;
+
+  &:empty {
+    display: none;
+  }
+}
+
+.lc-toolbar-row {
+  margin-top: 12px;
+}
+
+.lc-toolbar-spacer {
+  flex: 1;
+}
+
+.lc-toolbar-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  @include lc.type(headline-md);
+  color: var(--lc-on-surface);
+}
+
+@media (max-width: 599px) {
+  .lc-toolbar {
+    padding-inline: var(--lc-space-md);
+  }
+}

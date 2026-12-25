@@ -1,0 +1,72 @@
+@use '../styles/mixins' as lc;
+
+.lc-progress-bar {
+  position: relative;
+  display: block;
+  height: 8px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: var(--lc-surface-container-high);
+}
+
+.lc-progress-bar__fill,
+.lc-progress-bar__buffer {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  border-radius: 4px;
+  transition: width var(--lc-motion-drift);
+}
+
+.lc-progress-bar__fill {
+  // Brighter towards the front, where things are happening.
+  background: linear-gradient(
+    to right,
+    var(--lc-c-accent),
+    color-mix(in oklab, var(--lc-c-accent), white 22%)
+  );
+}
+
+[dir='rtl'] .lc-progress-bar__fill {
+  background: linear-gradient(
+    to left,
+    var(--lc-c-accent),
+    color-mix(in oklab, var(--lc-c-accent), white 22%)
+  );
+}
+
+.lc-progress-bar__buffer {
+  background: color-mix(in oklab, var(--lc-c-accent) 30%, transparent);
+}
+
+.lc-progress-bar--indeterminate,
+.lc-progress-bar--query {
+  .lc-progress-bar__fill {
+    width: 45%;
+    background: linear-gradient(to right, transparent, var(--lc-c-accent), transparent);
+    animation: lc-progress-flow 1.8s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+}
+
+.lc-progress-bar--query .lc-progress-bar__fill {
+  animation-direction: reverse;
+}
+
+@keyframes lc-progress-flow {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(225%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lc-progress-bar--indeterminate .lc-progress-bar__fill,
+  .lc-progress-bar--query .lc-progress-bar__fill {
+    width: 100%;
+    background: var(--lc-c-accent);
+    opacity: 0.5;
+    animation: none;
+  }
+}

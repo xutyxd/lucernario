@@ -1,0 +1,43 @@
+.lc-progress-spinner {
+  display: inline-block;
+  flex: none;
+  vertical-align: middle;
+
+  svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+  }
+}
+
+.lc-progress-spinner__track {
+  fill: none;
+  stroke: var(--lc-surface-container-high);
+}
+
+.lc-progress-spinner__arc {
+  fill: none;
+  stroke: var(--lc-c-accent);
+  stroke-linecap: round;
+  transition: stroke-dashoffset var(--lc-motion-drift);
+}
+
+.lc-progress-spinner--indeterminate svg {
+  animation: lc-turn 1.2s linear infinite;
+}
+
+@keyframes lc-turn {
+  from {
+    transform: rotate(-90deg);
+  }
+  to {
+    transform: rotate(270deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lc-progress-spinner--indeterminate svg {
+    animation-duration: 4s;
+  }
+}

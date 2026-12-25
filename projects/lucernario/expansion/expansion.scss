@@ -1,0 +1,112 @@
+@use '../styles/mixins' as lc;
+
+.lc-accordion {
+  display: flex;
+  flex-direction: column;
+  gap: var(--lc-space-sm);
+}
+
+.lc-expansion-panel {
+  display: block;
+  overflow: hidden;
+  background: var(--lc-surface-container);
+  border-radius: var(--lc-radius-md);
+  color: var(--lc-on-surface);
+  transition: box-shadow var(--lc-motion-switch);
+
+  &--expanded:not(.lc-expansion-panel--flat) {
+    box-shadow: var(--lc-elevation-raised);
+  }
+}
+
+.lc-expansion-panel__header {
+  display: flex;
+  align-items: center;
+  gap: var(--lc-space-md);
+  min-height: 56px;
+  padding: var(--lc-space-sm) 20px;
+  box-sizing: border-box;
+  border-radius: var(--lc-radius-md);
+  cursor: pointer;
+  outline: none;
+  user-select: none;
+
+  &:hover:not([aria-disabled='true']) {
+    background: var(--lc-surface-container-low);
+  }
+
+  &:focus-visible {
+    box-shadow: inset 0 0 0 2px var(--lc-focus);
+  }
+
+  &[aria-disabled='true'] {
+    cursor: default;
+    opacity: 0.5;
+  }
+}
+
+.lc-expansion-panel__header-content {
+  display: flex;
+  flex: 1;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 2px var(--lc-space-md);
+  min-width: 0;
+}
+
+.lc-expansion-panel__title {
+  @include lc.type(label-lg);
+}
+
+.lc-expansion-panel__description {
+  flex: 1;
+  @include lc.caption;
+}
+
+.lc-expansion-panel__chevron {
+  flex: none;
+  color: var(--lc-on-surface-variant);
+  transition: transform var(--lc-motion-switch);
+
+  .lc-expansion-panel--expanded & {
+    transform: rotate(180deg);
+  }
+}
+
+.lc-expansion-panel__body {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition:
+    grid-template-rows var(--lc-motion-switch),
+    visibility 0s var(--lc-motion-switch);
+
+  .lc-expansion-panel--expanded > & {
+    grid-template-rows: 1fr;
+    visibility: visible;
+    transition: grid-template-rows var(--lc-motion-switch);
+  }
+}
+
+.lc-expansion-panel__clip {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.lc-expansion-panel__content {
+  padding: 6px 20px 20px;
+}
+
+.lc-expansion-panel__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--lc-space-sm);
+  padding: 0 var(--lc-space-md) var(--lc-space-md);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lc-expansion-panel__body,
+  .lc-expansion-panel__chevron {
+    transition: none !important;
+  }
+}

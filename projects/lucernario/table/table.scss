@@ -1,0 +1,108 @@
+@use '../styles/mixins' as lc;
+
+.lc-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  text-align: start;
+  color: var(--lc-on-surface);
+  @include lc.type(body-md);
+
+  &--fixed {
+    table-layout: fixed;
+  }
+
+  caption {
+    padding: var(--lc-space-sm) var(--lc-space-md);
+    @include lc.caption;
+    text-align: start;
+    caption-side: top;
+  }
+}
+
+.lc-table-sticky {
+  position: sticky !important;
+  z-index: 1;
+  // Rows scroll under it, so it cannot be see-through.
+  background: var(--lc-surface-solid) !important;
+}
+
+.lc-header-cell {
+  height: 42px;
+  padding: var(--lc-space-sm) var(--lc-space-md);
+  @include lc.caption;
+  font-weight: 400;
+  text-align: start;
+  white-space: nowrap;
+}
+
+// No lines between rows: space separates them, and hover or selection draws the row.
+.lc-cell,
+.lc-footer-cell {
+  padding: 15px var(--lc-space-md);
+  vertical-align: middle;
+  transition: background-color var(--lc-motion-press);
+}
+
+.lc-footer-cell {
+  color: var(--lc-on-surface-variant);
+}
+
+.lc-row,
+.lc-header-row,
+.lc-footer-row {
+  > :first-child {
+    border-start-start-radius: var(--lc-radius);
+    border-end-start-radius: var(--lc-radius);
+  }
+  > :last-child {
+    border-start-end-radius: var(--lc-radius);
+    border-end-end-radius: var(--lc-radius);
+  }
+}
+
+.lc-table--dense {
+  .lc-cell,
+  .lc-footer-cell {
+    padding-block: 9px;
+  }
+}
+
+// Monospace data such as ids and hashes.
+.lc-cell--mono {
+  @include lc.type(code-sm);
+}
+
+.lc-cell--muted {
+  color: var(--lc-on-surface-variant);
+}
+
+.lc-cell--end {
+  text-align: end;
+  @include lc.tabular;
+}
+
+.lc-table--interactive .lc-row:not(.lc-no-data-row) {
+  cursor: pointer;
+
+  &:hover > .lc-cell {
+    background: var(--lc-surface-container-high);
+  }
+}
+
+.lc-row--selected > .lc-cell,
+.lc-table--interactive .lc-row--selected:hover > .lc-cell {
+  background: var(--lc-primary-container);
+  color: var(--lc-on-primary-container);
+}
+
+.lc-no-data-cell {
+  padding: var(--lc-space-xl) var(--lc-space-lg);
+  text-align: center;
+  color: var(--lc-on-surface-variant);
+}
+
+// Horizontal scroller for wide tables inside cards.
+.lc-table-container {
+  overflow-x: auto;
+}

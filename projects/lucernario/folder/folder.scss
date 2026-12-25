@@ -1,0 +1,130 @@
+@use '../styles/mixins' as lc;
+
+.lc-sheets {
+  // The glass itself, before any color goes through it.
+  --lc-sheet-glass: light-dark(oklch(0.985 0.006 235), oklch(0.37 0.03 245));
+  position: relative;
+  display: block;
+  height: var(--lc-sheets-height, 140px);
+
+  &--sm {
+    flex: none;
+    width: 38px;
+    height: 28px;
+  }
+}
+
+.lc-sheet {
+  position: absolute;
+  top: calc(17% + var(--lc-sheet-drop));
+  left: var(--lc-sheet-left);
+  width: var(--lc-sheet-width);
+  height: 70%;
+  border-radius: 22px;
+  rotate: var(--lc-sheet-turn);
+  background:
+    // What shows through from the sheet behind, already out of focus.
+    linear-gradient(
+      90deg,
+      color-mix(in oklab, var(--lc-sheet-behind) 58%, transparent)
+        calc(var(--lc-sheet-overlap) - 18%),
+      transparent calc(var(--lc-sheet-overlap) + 12%)
+    ),
+    linear-gradient(
+      150deg,
+      color-mix(in oklab, var(--lc-sheet-from) 70%, var(--lc-sheet-glass)),
+      color-mix(in oklab, var(--lc-sheet-to) 48%, var(--lc-sheet-glass))
+    );
+  box-shadow:
+    inset 0 1.5px 0 light-dark(rgb(255 255 255 / 0.55), rgb(255 255 255 / 0.28)),
+    inset 0 0 18px light-dark(rgb(255 255 255 / 0.2), rgb(255 255 255 / 0.07)),
+    0 10px 22px -12px var(--lc-shadow-tint);
+  transition:
+    rotate var(--lc-motion-drift),
+    translate var(--lc-motion-drift);
+
+  &--empty {
+    background:
+      linear-gradient(
+        90deg,
+        color-mix(in oklab, var(--lc-sheet-behind) 34%, transparent)
+          calc(var(--lc-sheet-overlap) - 18%),
+        transparent calc(var(--lc-sheet-overlap) + 12%)
+      ),
+      var(--lc-sheet-glass);
+    box-shadow: inset 0 0 0 1.5px var(--lc-outline-variant);
+  }
+
+  .lc-sheets--sm & {
+    top: 12%;
+    height: 76%;
+    border-radius: 6px;
+    box-shadow: inset 0 1px 0 light-dark(rgb(255 255 255 / 0.5), rgb(255 255 255 / 0.25));
+
+    &.lc-sheet--empty {
+      box-shadow: inset 0 0 0 1px var(--lc-outline);
+    }
+  }
+}
+
+.lc-folder {
+  @include lc.button-reset;
+  @include lc.pane;
+  @include lc.focus-ring;
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  text-align: start;
+  transition:
+    background-color var(--lc-motion-switch),
+    translate var(--lc-motion-drift);
+
+  &:hover {
+    background: var(--lc-soft);
+    translate: 0 -2px;
+
+    .lc-sheet {
+      rotate: calc(var(--lc-sheet-turn) * 1.5);
+      translate: 0 -3%;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &,
+    &:hover,
+    .lc-sheet,
+    &:hover .lc-sheet {
+      transition: none;
+      translate: none;
+    }
+  }
+}
+
+.lc-folder__caption {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 0 var(--lc-space-sm);
+  padding: 10px 20px 18px;
+}
+
+.lc-folder__name {
+  @include lc.type(title-md);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lc-folder__count {
+  @include lc.caption;
+  @include lc.tabular;
+}
+
+.lc-folder__description {
+  grid-column: 1 / -1;
+  @include lc.caption;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

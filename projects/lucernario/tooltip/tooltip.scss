@@ -1,0 +1,31 @@
+@use '../styles/mixins' as lc;
+
+.lc-tooltip-pane {
+  pointer-events: none;
+}
+
+.lc-tooltip {
+  display: block;
+  max-width: 260px;
+  padding: 6px 12px;
+  border-radius: 11px;
+  background: var(--lc-primary);
+  color: var(--lc-on-primary);
+  box-shadow: 0 10px 22px -12px var(--lc-shadow-tint);
+  @include lc.type(body-sm);
+  overflow-wrap: anywhere;
+  animation: lc-tooltip-in var(--lc-motion-press) both;
+}
+
+@keyframes lc-tooltip-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lc-tooltip {
+    animation: none;
+  }
+}

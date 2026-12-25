@@ -1,0 +1,247 @@
+<main class="gallery">
+  <header class="gallery__header">
+    <h1 class="lc-display-lg">Components</h1>
+    <p class="lc-body-md">Every piece, live. Open one for its examples and API.</p>
+  </header>
+
+  <section>
+    <h2 class="lc-headline-md">Files</h2>
+    <div class="gallery__grid">
+      <gallery-item name="Folder" page="folder" text="A folder drawn with its rule, one sheet per condition.">
+        <lc-sheets class="gallery__fill" [all]="[['sky'], ['coral'], ['honey']]" [none]="['mist']" />
+      </gallery-item>
+      <gallery-item name="Tag" page="tag" text="Ten soft hues for what people classify.">
+        <lc-tag-set>
+          <button lc-tag hue="sky" [selected]="true">photo</button>
+          <button lc-tag hue="water">travel</button>
+          <button lc-tag hue="coral">japan</button>
+          <button lc-tag hue="honey">2026</button>
+          <button lc-tag hue="mauve">music</button>
+        </lc-tag-set>
+      </gallery-item>
+      <gallery-item name="Parts" page="parts" text="A transfer in parts, arriving in any order.">
+        <lc-parts class="gallery__fill" aria-label="Upload" [total]="96" [done]="done" [active]="active" />
+      </gallery-item>
+      <gallery-item name="Dropzone" page="dropzone" text="Files and whole folders, dropped or chosen.">
+        <lc-dropzone class="gallery__fill"><lc-icon>upload</lc-icon><strong>Drop your files here</strong></lc-dropzone>
+      </gallery-item>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="lc-headline-md">Actions</h2>
+    <div class="gallery__grid">
+      <gallery-item name="Button" page="button" text="Five appearances, with icon buttons.">
+        <div class="lc-story-row">
+          <button lc-button="filled">Upload</button>
+          <button lc-button>New folder</button>
+          <button lc-icon-button="tonal" color="error" aria-label="Delete"><lc-icon>delete</lc-icon></button>
+        </div>
+      </gallery-item>
+      <gallery-item name="Badge & dot" page="badge-dot" text="Status pills, dots and counters.">
+        <div class="lc-story-row">
+          <lc-badge color="success">Synced</lc-badge>
+          <lc-badge color="tertiary">Expires soon</lc-badge>
+          <button lc-icon-button aria-label="Alerts" lcBadge="3"><lc-icon>notifications</lc-icon></button>
+        </div>
+      </gallery-item>
+      <gallery-item name="Icon & divider" page="icon-divider" text="Material Symbols, bundled, and fine lines.">
+        <div class="lc-story-row">
+          <lc-icon [size]="28">passkey</lc-icon><lc-icon [size]="28">shield</lc-icon>
+          <lc-divider vertical style="height: 32px" />
+          <lc-icon fill [size]="28">key</lc-icon><lc-icon fill [size]="28">devices</lc-icon>
+        </div>
+      </gallery-item>
+      <gallery-item name="Menu" page="menu" text="Menus, submenus and context menus.">
+        <lc-menu>
+          <button lc-menu-item><lc-icon>edit</lc-icon> Rename</button>
+          <button lc-menu-item><lc-icon>tune</lc-icon> Preferences</button>
+          <button lc-menu-item color="error"><lc-icon>delete</lc-icon> Delete</button>
+        </lc-menu>
+      </gallery-item>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="lc-headline-md">Forms</h2>
+    <div class="gallery__grid">
+      <gallery-item name="Form field & input" page="form-field" text="Labels, hints, errors, prefixes and copy keys.">
+        <lc-form-field>
+          <lc-label>Password</lc-label>
+          <input lcInput mono type="password" value="light-from-above" #pass />
+          <button lcPasswordToggle lcFieldAction [for]="pass"></button>
+          <button lcFieldAction [lcCopyButton]="pass.value"></button>
+        </lc-form-field>
+      </gallery-item>
+      <gallery-item name="Select" page="select" text="Single or multiple, with groups and typeahead.">
+        <lc-form-field>
+          <lc-label>Region</lc-label>
+          <lc-select value="tyo">
+            <lc-option value="tyo">Tokyo</lc-option>
+          </lc-select>
+        </lc-form-field>
+      </gallery-item>
+      <gallery-item name="Autocomplete" page="autocomplete" text="Suggestions for a text input.">
+        <lc-form-field>
+          <lc-label>City</lc-label>
+          <lc-icon lcPrefix>search</lc-icon>
+          <input lcInput placeholder="Type a city" />
+        </lc-form-field>
+      </gallery-item>
+      <gallery-item name="Checkbox" path="story/components-selection-controls--checkboxes" text="Checked, unchecked and indeterminate.">
+        <div class="gallery__stack">
+          <lc-checkbox [checked]="true">Remove the location</lc-checkbox>
+          <lc-checkbox [indeterminate]="true" color="secondary">Some files selected</lc-checkbox>
+        </div>
+      </gallery-item>
+      <gallery-item name="Radio" path="story/components-selection-controls--radios" text="One choice out of a few.">
+        <lc-radio-group aria-label="Second factor" value="totp">
+          <lc-radio-button value="totp">Authenticator app</lc-radio-button>
+          <lc-radio-button value="passkey">Passkey</lc-radio-button>
+        </lc-radio-group>
+      </gallery-item>
+      <gallery-item name="Slide toggle" path="story/components-selection-controls--slide-toggles" text="On and off, for settings that apply right away.">
+        <div class="gallery__stack">
+          <lc-slide-toggle [checked]="true">Tell me when done</lc-slide-toggle>
+          <lc-slide-toggle>Only on Wi-Fi</lc-slide-toggle>
+        </div>
+      </gallery-item>
+      <gallery-item name="Button toggle" path="story/components-selection-controls--button-toggles" text="Segmented, single or multiple.">
+        <lc-button-toggle-group aria-label="Scheme" value="light">
+          <lc-button-toggle value="light">Light</lc-button-toggle>
+          <lc-button-toggle value="dark">Dark</lc-button-toggle>
+          <lc-button-toggle value="system">System</lc-button-toggle>
+        </lc-button-toggle-group>
+      </gallery-item>
+      <gallery-item name="Slider" page="slider" text="Built on a native range input.">
+        <lc-slider aria-label="Volume" [value]="64" showValue class="gallery__fill" />
+      </gallery-item>
+      <gallery-item name="Chips" page="chips" text="Filters, and a grid to type values in.">
+        <lc-chip-set aria-label="Factors">
+          <lc-chip color="secondary">Passkey</lc-chip>
+          <lc-chip color="primary">TOTP</lc-chip>
+          <lc-chip color="tertiary">Expiring</lc-chip>
+        </lc-chip-set>
+      </gallery-item>
+      <gallery-item name="Datepicker" page="datepicker" text="Calendar popup, or inline.">
+        <div class="gallery__calendar"><lc-calendar [selected]="date" [startAt]="date" /></div>
+      </gallery-item>
+      <gallery-item name="OTP input" page="otp-input" text="One-time codes, typed or pasted.">
+        <lc-otp-input [formControl]="code" [length]="4" [groupSize]="2" aria-label="Code" />
+      </gallery-item>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="lc-headline-md">Layout and navigation</h2>
+    <div class="gallery__grid">
+      <gallery-item name="Card" page="card" text="Translucent sheet with header and actions.">
+        <lc-card class="gallery__fill">
+          <lc-card-header><lc-dot color="primary" /> Devices</lc-card-header>
+          <lc-card-content><h4 lcCardTitle>Pixel 9</h4></lc-card-content>
+        </lc-card>
+      </gallery-item>
+      <gallery-item name="Toolbar" page="toolbar" text="Header and footer of a page.">
+        <lc-toolbar class="gallery__fill">
+          <span lcToolbarBrand><lc-dot /> Vitral</span><span lcToolbarSpacer></span>
+          <button lc-icon-button="text" aria-label="Sign out"><lc-icon>logout</lc-icon></button>
+        </lc-toolbar>
+      </gallery-item>
+      <gallery-item name="Tabs" page="tabs" text="In-page panels, or a nav bar for routes.">
+        <lc-tab-group stretch class="gallery__fill">
+          <lc-tab label="Files" /><lc-tab label="History" />
+        </lc-tab-group>
+      </gallery-item>
+      <gallery-item name="Sidenav" page="sidenav" text="A drawer beside, pushing or over the content.">
+        <lc-sidenav-container class="gallery__sidenav">
+          <lc-sidenav [opened]="true" mode="side" aria-label="Sections">
+            <lc-nav-list>
+              <a lc-list-item activated><span lcListItemTitle>Security</span></a>
+              <a lc-list-item><span lcListItemTitle>Profile</span></a>
+            </lc-nav-list>
+          </lc-sidenav>
+          <lc-sidenav-content />
+        </lc-sidenav-container>
+      </gallery-item>
+      <gallery-item name="Stepper" page="stepper" text="A wizard with one segment per step.">
+        <lc-stepper label="New account" class="gallery__fill" [selectedIndex]="1">
+          <lc-step label="Account" /><lc-step label="Email" /><lc-step label="Passkey" />
+        </lc-stepper>
+      </gallery-item>
+      <gallery-item name="Expansion panel" page="expansion-panel" text="Collapsible panels, alone or as an accordion.">
+        <lc-accordion class="gallery__fill">
+          @for (title of ['Recovery codes', 'Authenticator app']; track title) {
+            <lc-expansion-panel>
+              <lc-expansion-panel-header><lc-panel-title>{{ title }}</lc-panel-title></lc-expansion-panel-header>
+            </lc-expansion-panel>
+          }
+        </lc-accordion>
+      </gallery-item>
+      <gallery-item name="List" page="list" text="Rows, links and selectable options.">
+        <lc-list class="gallery__fill">
+          <lc-list-item><lc-icon lcListItemIcon>key</lc-icon><span lcListItemTitle>YubiKey 5C</span></lc-list-item>
+          <lc-list-item><lc-icon lcListItemIcon>fingerprint</lc-icon><span lcListItemTitle>Touch ID</span></lc-list-item>
+        </lc-list>
+      </gallery-item>
+      <gallery-item name="Tree" page="tree" text="Hierarchies with keyboard navigation.">
+        <lc-tree [dataSource]="tree" [levelAccessor]="level" class="gallery__fill">
+          <lc-tree-node *lcTreeNodeDef="let node" lcTreeNodePadding><lc-icon>{{ node.icon }}</lc-icon> {{ node.name }}</lc-tree-node>
+        </lc-tree>
+      </gallery-item>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="lc-headline-md">Data and feedback</h2>
+    <div class="gallery__grid">
+      <gallery-item name="Table" page="table" text="Sort, filter and page on a native table.">
+        <table lc-table [dataSource]="rows" class="gallery__fill">
+          <ng-container lcColumnDef="id">
+            <th lc-header-cell *lcHeaderCellDef>Session</th>
+            <td lc-cell *lcCellDef="let row" class="lc-cell--mono">{{ row.id }}</td>
+          </ng-container>
+          <ng-container lcColumnDef="device">
+            <th lc-header-cell *lcHeaderCellDef>Device</th>
+            <td lc-cell *lcCellDef="let row">{{ row.device }}</td>
+          </ng-container>
+          <tr lc-header-row *lcHeaderRowDef="['id', 'device']"></tr>
+          <tr lc-row *lcRowDef="let row; columns: ['id', 'device']"></tr>
+        </table>
+      </gallery-item>
+      <gallery-item name="Paginator" page="paginator" text="Page through a table or a list.">
+        <lc-paginator [length]="137" [pageSize]="25" hidePageSize />
+      </gallery-item>
+      <gallery-item name="Alert" page="alert" text="Inline banners that say what to do next.">
+        <lc-alert color="tertiary" heading="Almost full">2 GB left of 50.</lc-alert>
+      </gallery-item>
+      <gallery-item name="Progress & meter" page="progress-meter" text="Bars, spinner and segmented meter.">
+        <div class="gallery__stack gallery__fill">
+          <lc-progress-bar aria-label="Upload" [value]="62" />
+          <lc-meter label="Used" valueText="66%" [segments]="12" [value]="8" color="secondary" />
+        </div>
+        <lc-progress-spinner aria-label="Checking" mode="determinate" [value]="72" color="tertiary" [diameter]="48" />
+      </gallery-item>
+      <gallery-item name="Dialog & bottom sheet" page="dialog" text="Modals, drawers, sheets and confirmations.">
+        <lc-card class="gallery__fill">
+          <lc-card-header color="error">Delete folder</lc-card-header>
+          <lc-card-actions>
+            <button lc-button size="sm">Cancel</button>
+            <button lc-button="filled" size="sm" color="error">Delete</button>
+          </lc-card-actions>
+        </lc-card>
+      </gallery-item>
+      <gallery-item name="Snack bar" page="snack-bar" text="Short messages with an optional action.">
+        <div class="gallery__snack">
+          <lc-dot color="success" /> <span>Link copied</span>
+          <button lc-button="text" size="sm" color="secondary">Undo</button>
+        </div>
+      </gallery-item>
+      <gallery-item name="Tooltip" page="tooltip" text="Labels on hover and keyboard focus.">
+        <div class="gallery__tooltip">
+          <gallery-tooltip />
+          <button lc-icon-button aria-label="Copy"><lc-icon>content_copy</lc-icon></button>
+        </div>
+      </gallery-item>
+    </div>
+  </section>
+</main>

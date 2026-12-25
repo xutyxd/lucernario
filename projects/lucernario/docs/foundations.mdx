@@ -1,0 +1,123 @@
+import { ColorItem, ColorPalette, Meta, Typeset } from '@storybook/addon-docs/blocks';
+
+<Meta title="Foundations" />
+
+# Foundations
+
+Light comes in through a skylight and falls on milky glass. The light theme is midday and the dark
+one is dusk, never black. Every value is a CSS custom property on `:root`, written with
+`light-dark()` so the active color scheme picks the right one. Switch the scheme in the toolbar to
+compare.
+
+## Color roles
+
+The interface has almost no color of its own: `primary` is ink. Color is kept for content and for
+the few states that need it. Each role has `--lc-{role}`, `--lc-on-{role}`, `--lc-{role}-container`,
+`--lc-on-{role}-container` and `--lc-{role}-accent`.
+
+<ColorPalette>
+  {['primary', 'secondary', 'tertiary', 'success', 'error', 'neutral'].map((role) => (
+    <ColorItem
+      key={role}
+      title={role}
+      subtitle={{ primary: 'Ink', secondary: 'Mauve', tertiary: 'Honey', success: 'Sage', error: 'Coral', neutral: 'Graphite' }[role]}
+      colors={{
+        [role]: `var(--lc-${role})`,
+        container: `var(--lc-${role}-container)`,
+        'on-container': `var(--lc-on-${role}-container)`,
+        accent: `var(--lc-${role}-accent)`,
+      }}
+    />
+  ))}
+</ColorPalette>
+
+## Hues
+
+Ten soft lights for what people classify, such as tags. They mean nothing to the interface, and they
+have a similar lightness so none shouts. Always write the name next to them: color alone is not
+enough. `lcHueOf(text)` gives a text always the same hue.
+
+<ColorPalette>
+  <ColorItem
+    title="--lc-hue-*"
+    subtitle="Same in both schemes"
+    colors={Object.fromEntries(
+      ['sky', 'water', 'sage', 'lime', 'honey', 'peach', 'coral', 'rose', 'mauve', 'mist'].map((hue) => [
+        hue,
+        `var(--lc-hue-${hue})`,
+      ]),
+    )}
+  />
+</ColorPalette>
+
+## Surfaces and ink
+
+<ColorPalette>
+  <ColorItem
+    title="Surfaces"
+    subtitle="Put --lc-sky behind the page"
+    colors={{
+      background: 'var(--lc-background)',
+      'container-low': 'var(--lc-surface-container-low)',
+      container: 'var(--lc-surface-container)',
+      'container-high': 'var(--lc-surface-container-high)',
+      solid: 'var(--lc-surface-solid)',
+    }}
+  />
+  <ColorItem
+    title="Ink and lines"
+    subtitle="Text and borders"
+    colors={{
+      'on-surface': 'var(--lc-on-surface)',
+      'on-surface-variant': 'var(--lc-on-surface-variant)',
+      outline: 'var(--lc-outline)',
+      'outline-variant': 'var(--lc-outline-variant)',
+    }}
+  />
+</ColorPalette>
+
+## Materials
+
+| Mixin | Use | Blur |
+| --- | --- | --- |
+| `lc.pane` | What rests on the page: cards, folders, tables | No |
+| `lc.opal` | What floats: menus, dialogs, notices, the calendar | Yes |
+| `lc.inset` | What is filled in: fields, meters, segmented controls | No |
+| `lc.skylight` | Tinted light from the top edge: headers of colored cards and dialogs | No |
+
+A real blur is expensive on phones, so only `opal` has it. The sheets of a folder look blurred, but
+that is painted with gradients. With `prefers-reduced-transparency` everything turns solid.
+
+## Typography
+
+Geologica for everything people read, thin at large sizes, and DM Mono for codes and ids. Each style
+is a `font` shorthand (`--lc-type-{name}`), a helper class (`.lc-{name}`) and a Sass mixin
+(`@include lc.type({name})`).
+
+<Typeset fontFamily="var(--lc-font-display)" fontWeight={300} fontSizes={[42, 28, 20]} sampleText="Everything you kept, in one place" />
+<Typeset fontFamily="var(--lc-font-body)" fontSizes={[16, 14, 13]} sampleText="Drop your files here, or choose a whole folder." />
+<Typeset fontFamily="var(--lc-font-code)" fontSizes={[22, 13]} sampleText="482 917 · DSC_0481.arw" />
+
+| Name | Use |
+| --- | --- |
+| `display-lg`, `display-lg-mobile` | Title of a page |
+| `headline-lg`, `headline-md` | Sections and dialog titles |
+| `title-md`, `label-lg` | Card titles, buttons |
+| `body-md`, `body-sm` | Text, hints |
+| `label-md` | Field labels, badges |
+| `code-lg`, `code-sm` | One-time codes, ids |
+
+`.lc-caption` is small secondary text and `.lc-tabular` lines up figures.
+
+## Spacing, shape and motion
+
+| Token | Value |
+| --- | --- |
+| `--lc-space-xs` … `--lc-space-2xl` | 4, 8, 16, 24, 32, 48 px |
+| `--lc-radius-xs` / `sm` / default / `md` / `lg` | 7, 12, 16, 20, 26 px |
+| `--lc-motion-press` | 180 ms, a press |
+| `--lc-motion-switch` | 280 ms, a change of state or a panel |
+| `--lc-motion-drift` | 520 ms, the sheets of a folder |
+
+Things settle, they do not click. A nested part uses the radius below its container. All motion
+stops with `prefers-reduced-motion`.

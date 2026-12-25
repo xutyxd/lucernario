@@ -1,0 +1,132 @@
+@use '../styles/mixins' as lc;
+
+.lc-button {
+  @include lc.button-reset;
+  @include lc.press;
+  @include lc.focus-ring;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--lc-space-sm);
+  box-sizing: border-box;
+  vertical-align: middle;
+  border-radius: var(--lc-radius-full);
+  white-space: nowrap;
+  user-select: none;
+  --lc-icon-size: 20px;
+
+  &:disabled,
+  &[aria-disabled='true'] {
+    @include lc.disabled;
+  }
+}
+
+// Sizes.
+.lc-button--label {
+  @include lc.type(label-lg);
+
+  &.lc-button--sm {
+    min-height: 32px;
+    padding: 0 14px;
+    @include lc.type(label-md);
+    gap: 6px;
+    --lc-icon-size: 18px;
+  }
+  &.lc-button--md {
+    min-height: 42px;
+    padding: 0 20px;
+  }
+  &.lc-button--lg {
+    min-height: 50px;
+    padding: 0 26px;
+  }
+
+  // An icon carries less weight than the text, so it can sit closer to the edge.
+  > .lc-icon:first-child {
+    margin-inline-start: -4px;
+  }
+}
+
+.lc-button--block {
+  display: flex;
+  width: 100%;
+}
+
+.lc-button--icon {
+  flex: none;
+  padding: 0;
+  &.lc-button--sm {
+    width: 32px;
+    height: 32px;
+    --lc-icon-size: 18px;
+  }
+  &.lc-button--md {
+    width: 42px;
+    height: 42px;
+  }
+  &.lc-button--lg {
+    width: 50px;
+    height: 50px;
+    --lc-icon-size: 22px;
+  }
+}
+
+// Appearances. Colors come from `.lc-color-*` (`--lc-c-*`).
+.lc-button--soft {
+  background: var(--lc-soft);
+  color: var(--lc-on-surface);
+  box-shadow:
+    inset 0 1px 0 var(--lc-rim),
+    0 6px 14px -8px var(--lc-shadow-tint);
+
+  &:hover:not(:disabled, [aria-disabled='true']) {
+    background: var(--lc-soft-hover);
+  }
+}
+
+.lc-button--filled {
+  background: var(--lc-c);
+  color: var(--lc-c-on);
+  box-shadow: 0 10px 20px -12px light-dark(var(--lc-c), var(--lc-shadow-tint));
+
+  &:disabled,
+  &[aria-disabled='true'] {
+    box-shadow: none;
+  }
+
+  &:hover:not(:disabled, [aria-disabled='true']) {
+    background: color-mix(in oklab, var(--lc-c) 90%, var(--lc-c-accent));
+    box-shadow: 0 12px 24px -10px light-dark(var(--lc-c-accent), var(--lc-shadow-tint));
+  }
+}
+
+.lc-button--tonal {
+  background: var(--lc-c-container);
+  color: var(--lc-c-on-container);
+
+  &:hover:not(:disabled, [aria-disabled='true']) {
+    background: color-mix(in oklab, var(--lc-c-container) 90%, var(--lc-c-accent));
+  }
+}
+
+.lc-button--outlined {
+  color: var(--lc-c);
+  box-shadow: inset 0 0 0 1px var(--lc-outline);
+
+  &:hover:not(:disabled, [aria-disabled='true']) {
+    background: var(--lc-surface-container-high);
+  }
+}
+
+.lc-button--text {
+  color: var(--lc-c);
+
+  &:hover:not(:disabled, [aria-disabled='true']) {
+    background: var(--lc-surface-container-high);
+  }
+  &.lc-button--label.lc-button--md,
+  &.lc-button--label.lc-button--sm {
+    padding-inline: 12px;
+  }
+}

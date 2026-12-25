@@ -1,0 +1,52 @@
+@use '../styles/mixins' as lc;
+
+.lc-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  box-sizing: border-box;
+  padding: 15px 18px;
+  border-radius: var(--lc-radius-md);
+  background: var(--lc-c-container);
+  color: var(--lc-c-on-container);
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+.lc-alert__icon {
+  margin-top: 1px;
+}
+
+.lc-alert__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.lc-alert__heading {
+  @include lc.type(label-lg);
+}
+
+.lc-alert__text {
+  @include lc.type(body-sm);
+
+  p {
+    margin: 0;
+  }
+}
+
+.lc-alert__close {
+  @include lc.button-reset;
+  @include lc.focus-ring;
+  display: inline-flex;
+  margin: -3px -5px -3px 0;
+  padding: 3px;
+  border-radius: 50%;
+  &:hover {
+    background: color-mix(in oklab, currentColor 12%, transparent);
+  }
+}

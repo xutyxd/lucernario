@@ -1,0 +1,80 @@
+{
+  "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
+  "version": 1,
+  "cli": {
+    "packageManager": "npm",
+    "analytics": false
+  },
+  "newProjectRoot": "projects",
+  "projects": {
+    "lucernario": {
+      "projectType": "library",
+      "root": "projects/lucernario",
+      "sourceRoot": "projects/lucernario",
+      "prefix": "lc",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:ng-packagr",
+          "configurations": {
+            "production": {
+              "tsConfig": "projects/lucernario/tsconfig.lib.prod.json"
+            },
+            "development": {
+              "tsConfig": "projects/lucernario/tsconfig.lib.json"
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "test": {
+          "builder": "@angular/build:unit-test",
+          "options": {
+            "tsConfig": "projects/lucernario/tsconfig.spec.json",
+            "setupFiles": [
+              "projects/lucernario/testing/test-setup.ts"
+            ]
+          }
+        },
+        "storybook": {
+          "builder": "@storybook/angular-vite:start-storybook",
+          "options": {
+            "configDir": "projects/lucernario/.storybook",
+            "browserTarget": "lucernario:build",
+            "tsConfig": "projects/lucernario/.storybook/tsconfig.json",
+            "styles": [
+              "projects/lucernario/styles/theme.scss",
+              "projects/lucernario/fonts/fonts.css",
+              "projects/lucernario/.storybook/storybook.scss"
+            ],
+            "stylePreprocessorOptions": {
+              "includePaths": [
+                "node_modules"
+              ]
+            },
+            "zoneless": true,
+            "port": 6006
+          }
+        },
+        "build-storybook": {
+          "builder": "@storybook/angular-vite:build-storybook",
+          "options": {
+            "configDir": "projects/lucernario/.storybook",
+            "browserTarget": "lucernario:build",
+            "tsConfig": "projects/lucernario/.storybook/tsconfig.json",
+            "styles": [
+              "projects/lucernario/styles/theme.scss",
+              "projects/lucernario/fonts/fonts.css",
+              "projects/lucernario/.storybook/storybook.scss"
+            ],
+            "stylePreprocessorOptions": {
+              "includePaths": [
+                "node_modules"
+              ]
+            },
+            "zoneless": true,
+            "outputDir": "storybook-static"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,134 @@
+@use '../styles/mixins' as lc;
+
+.lc-card {
+  --lc-card-padding: var(--lc-space-lg);
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  overflow: hidden;
+  min-width: 0;
+  text-align: start;
+
+  // Before the appearances and with no extra specificity, so it never drops their sheet.
+  &:where(a, button) {
+    @include lc.button-reset;
+  }
+
+  &--raised {
+    @include lc.pane;
+  }
+
+  &--outlined {
+    @include lc.pane;
+    background: none;
+    box-shadow: inset 0 0 0 1px var(--lc-outline-variant);
+  }
+
+  &--inset {
+    @include lc.inset;
+    border-radius: var(--lc-radius);
+    color: var(--lc-on-surface);
+    --lc-card-padding: var(--lc-space-md);
+  }
+
+  &:is(a, button),
+  &--interactive {
+    @include lc.focus-ring;
+    cursor: pointer;
+    transition:
+      transform var(--lc-motion-drift),
+      box-shadow var(--lc-motion-drift),
+      background-color var(--lc-motion-switch);
+
+    &:hover {
+      background: var(--lc-soft);
+    }
+
+    &.lc-card--raised:hover {
+      transform: translateY(-2px);
+    }
+    &.lc-card--raised:active {
+      transform: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
+.lc-card-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-sizing: border-box;
+  padding: 18px var(--lc-card-padding) 0;
+  @include lc.type(label-lg);
+  color: var(--lc-on-surface);
+
+  // The color of the card is light coming in from its top edge.
+  &--colored {
+    padding-bottom: 18px;
+    margin-bottom: -18px;
+    @include lc.skylight;
+    color: var(--lc-c-on-container);
+  }
+}
+
+.lc-card-meta {
+  margin-inline-start: auto;
+  @include lc.caption;
+  @include lc.tabular;
+
+  .lc-card-header--colored & {
+    color: inherit;
+  }
+}
+
+.lc-card-content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--lc-space-md);
+  padding: var(--lc-card-padding);
+}
+
+.lc-card-title {
+  margin: 0;
+  @include lc.type(headline-md);
+  color: var(--lc-on-surface);
+}
+
+.lc-card-subtitle {
+  margin: 0;
+  @include lc.type(body-md);
+  color: var(--lc-on-surface-variant);
+}
+
+.lc-card-title + .lc-card-subtitle {
+  margin-top: var(--lc-space-xs);
+
+  // Directly in the content column, pull it up against the column gap.
+  .lc-card-content > & {
+    margin-top: calc(var(--lc-space-md) * -1 + 2px);
+  }
+}
+
+.lc-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--lc-space-sm);
+  margin-top: auto;
+  padding: 0 var(--lc-card-padding) var(--lc-card-padding);
+
+  &--start {
+    justify-content: flex-start;
+  }
+  &--end {
+    justify-content: flex-end;
+  }
+  &--between {
+    justify-content: space-between;
+  }
+}

@@ -1,0 +1,50 @@
+@use '../styles/mixins' as lc;
+
+.lc-meter {
+  display: flex;
+  flex-direction: column;
+  gap: var(--lc-space-sm);
+
+  &--inset {
+    padding: var(--lc-space-md);
+    border-radius: var(--lc-radius);
+    @include lc.inset;
+  }
+}
+
+.lc-meter__header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--lc-space-sm);
+}
+
+.lc-meter__label {
+  @include lc.caption;
+}
+
+.lc-meter__value {
+  @include lc.type(label-md);
+  @include lc.tabular;
+  color: var(--lc-on-surface);
+}
+
+.lc-meter__track {
+  display: grid;
+  gap: 4px;
+}
+
+.lc-meter__segment {
+  height: 8px;
+  border-radius: 4px;
+  background: var(--lc-surface-container-high);
+  transition: background-color var(--lc-motion-drift);
+
+  &--lit {
+    background: var(--lc-c-accent);
+  }
+}
+
+.lc-meter__hint {
+  @include lc.caption;
+}

@@ -1,0 +1,179 @@
+// Building blocks of the opal look. Shared by every Lucernario component and available to
+// consumers through `@use '@xutyxd/lucernario' as lc;`.
+@use 'sass:map';
+@use 'tokens';
+
+/// Applies a step of the type scale: display-lg, headline-md, body-md, label-md, code-sm…
+@mixin type($name) {
+  @if not map.has-key(tokens.type-scale(), $name) {
+    @error 'Unknown Lucernario type style "#{$name}". Use one of: #{tokens.$type-names}';
+  }
+  font: var(--lc-type-#{$name});
+  letter-spacing: var(--lc-type-#{$name}-tracking);
+}
+
+/// Quiet text that names or explains something else: field labels, group headings, column names.
+@mixin caption {
+  @include type(body-sm);
+  color: var(--lc-on-surface-variant);
+}
+
+/// Numbers that keep their width while they change.
+@mixin tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/// Resting sheet: cards and panels. Translucent, but it does not blur.
+@mixin pane {
+  background: var(--lc-surface-container);
+  border-radius: var(--lc-radius-lg);
+  box-shadow: var(--lc-elevation-raised);
+  color: var(--lc-on-surface);
+}
+
+/// Milky glass that blurs what is behind. Only for what floats over other content.
+@mixin opal {
+  background: var(--lc-opal);
+  -webkit-backdrop-filter: var(--lc-opal-blur);
+  backdrop-filter: var(--lc-opal-blur);
+  border-radius: var(--lc-radius-md);
+  box-shadow: var(--lc-elevation-float);
+  color: var(--lc-on-surface);
+}
+
+/// Shallow hollow for what you fill in: fields, tracks and groups.
+@mixin inset {
+  background: var(--lc-surface-container-low);
+  box-shadow: var(--lc-elevation-inset);
+}
+
+/// Colored light that comes in from the top edge and fades out.
+@mixin skylight($color: var(--lc-c-accent)) {
+  background-image: linear-gradient(
+    180deg,
+    color-mix(in oklab, #{$color} 34%, transparent),
+    transparent
+  );
+}
+
+/// Gives way slightly when pressed.
+@mixin press {
+  transition:
+    transform var(--lc-motion-press),
+    background-color var(--lc-motion-press),
+    box-shadow var(--lc-motion-press),
+    opacity var(--lc-motion-press);
+
+  &:active:not(:disabled, [aria-disabled='true']) {
+    transform: scale(0.975);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+    &:active:not(:disabled, [aria-disabled='true']) {
+      transform: none;
+    }
+  }
+}
+
+/// Keyboard focus ring.
+@mixin focus-ring($offset: 2px) {
+  &:focus-visible {
+    outline: 2px solid var(--lc-focus);
+    outline-offset: $offset;
+  }
+}
+
+/// Focus treatment of text fields: a fine line plus a soft halo.
+@mixin field-focus($color: var(--lc-focus), $halo: var(--lc-focus-halo)) {
+  box-shadow:
+    inset 0 0 0 1.5px $color,
+    0 0 0 4px $halo;
+}
+
+/// Reset of native button chrome.
+@mixin button-reset {
+  appearance: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/// Small point of light.
+@mixin dot($size: 8px) {
+  display: inline-block;
+  flex: none;
+  width: $size;
+  height: $size;
+  border-radius: 50%;
+}
+
+/// Box of a check control. Pair it with `check-on` for its selected state.
+@mixin check-box($size: 20px) {
+  flex: none;
+  width: $size;
+  height: $size;
+  box-sizing: border-box;
+  border-radius: var(--lc-radius-xs);
+  background: var(--lc-surface-container-low);
+  box-shadow: inset 0 0 0 1.5px var(--lc-outline);
+  transition:
+    background-color var(--lc-motion-press),
+    box-shadow var(--lc-motion-press);
+}
+
+@mixin check-on($fill: var(--lc-primary)) {
+  background: $fill;
+  box-shadow: none;
+}
+
+/// Check mark drawn with borders, for boxes without an svg.
+@mixin check-mark($color: var(--lc-on-primary)) {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 44%;
+  width: 28%;
+  height: 54%;
+  border: solid $color;
+  border-width: 0 1.75px 1.75px 0;
+  border-radius: 1px;
+  transform: translate(-50%, -50%) rotate(43deg);
+}
+
+/// Floating list panel (menus, select, autocomplete, datepicker).
+@mixin panel {
+  @include opal;
+  overflow: auto;
+  animation: lc-panel-in var(--lc-motion-switch) both;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+/// Row inside a floating panel or a list.
+@mixin row {
+  display: flex;
+  align-items: center;
+  gap: var(--lc-space-sm);
+  box-sizing: border-box;
+  min-height: 38px;
+  padding: 7px 12px;
+  border-radius: var(--lc-radius-sm);
+  color: var(--lc-on-surface);
+  @include type(body-md);
+  outline: none;
+}
+
+/// Disabled look shared by controls.
+@mixin disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}

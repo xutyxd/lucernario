@@ -1,0 +1,89 @@
+@use '../styles/mixins' as lc;
+
+.lc-tag-set {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.lc-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  max-width: 100%;
+  box-sizing: border-box;
+  border: 0;
+  border-radius: var(--lc-radius-full);
+  background: color-mix(in oklab, var(--lc-h) 28%, transparent);
+  color: var(--lc-on-surface);
+  text-decoration: none;
+  vertical-align: middle;
+  --lc-icon-size: 16px;
+
+  &--md {
+    min-height: 32px;
+    padding: 0 14px;
+    @include lc.type(body-md);
+  }
+
+  &--sm {
+    min-height: 25px;
+    padding: 0 10px;
+    @include lc.type(body-sm);
+  }
+
+  &:is(button, a) {
+    @include lc.press;
+    @include lc.focus-ring;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+
+    &:hover:not(:disabled) {
+      background: color-mix(in oklab, var(--lc-h) 36%, transparent);
+    }
+    &:disabled {
+      @include lc.disabled;
+    }
+  }
+
+  // The hues are light in both schemes, so the text on them is always dark.
+  &--selected,
+  &--selected:is(button, a):hover:not(:disabled) {
+    background: var(--lc-h);
+    color: oklch(0.27 0.04 245);
+  }
+
+  &:has(> .lc-tag__remove) {
+    padding-inline-end: 4px;
+  }
+}
+
+.lc-tag__label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lc-tag__remove {
+  @include lc.button-reset;
+  @include lc.focus-ring(0);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  opacity: 0.7;
+
+  .lc-tag--sm & {
+    width: 18px;
+    height: 18px;
+    --lc-icon-size: 14px;
+  }
+
+  &:hover {
+    opacity: 1;
+    background: color-mix(in oklab, currentColor 12%, transparent);
+  }
+}

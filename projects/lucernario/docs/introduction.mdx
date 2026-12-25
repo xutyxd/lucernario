@@ -1,0 +1,116 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Introduction" />
+
+<img className="lc-hero lc-hero--light" src="./hero-light.svg" alt="Lucernario: Angular components made of light and milky glass" />
+<img className="lc-hero lc-hero--dark" src="./hero-dark.svg" alt="Lucernario: Angular components made of light and milky glass" />
+
+# Lucernario
+
+Lucernario is the Spanish word for a skylight. These are Angular components where light falls on
+milky glass: translucent sheets, generous corners and soft tints. Behaviour comes from
+`@angular/cdk`; the API follows Angular Material, so `mat-select` becomes `lc-select`,
+`MatDialog` becomes `LcDialog`, and so on.
+
+See every component at a glance in the <a href="./?path=/story/gallery--components" target="_top">gallery</a>,
+or a whole screen built with them under <a href="./?path=/story/pages--vitral" target="_top">Pages</a>.
+
+## Install
+
+```bash
+npm install @xutyxd/lucernario @angular/cdk
+```
+
+Add the theme and the bundled fonts (Geologica, DM Mono and Material Symbols) to
+`angular.json`:
+
+```json
+"styles": [
+  "node_modules/@xutyxd/lucernario/theme.css",
+  "node_modules/@xutyxd/lucernario/fonts/fonts.css",
+  "src/styles.scss"
+]
+```
+
+Using Sass? Include the theme yourself and reuse the mixins:
+
+```scss
+@use '@xutyxd/lucernario' as lc;
+
+@include lc.theme();
+
+.my-panel {
+  @include lc.pane;
+}
+```
+
+## Use a component
+
+Every component has its own entry point. Import what you use:
+
+```ts
+import { LcButton } from '@xutyxd/lucernario/button';
+import { LC_FORM_FIELD_DIRECTIVES } from '@xutyxd/lucernario/form-field';
+import { LcInput } from '@xutyxd/lucernario/input';
+
+@Component({
+  imports: [LcButton, LcInput, ...LC_FORM_FIELD_DIRECTIVES],
+  template: `
+    <lc-form-field>
+      <lc-label>Email</lc-label>
+      <input lcInput type="email" [formControl]="email" />
+    </lc-form-field>
+    <button lc-button="filled">Sign in</button>
+  `,
+})
+export class SignIn {}
+```
+
+## Light and dark
+
+Lucernario follows `prefers-color-scheme` out of the box. To let users choose, provide the theme
+service and call it:
+
+```ts
+import { provideLcTheme, LcTheme } from '@xutyxd/lucernario/core';
+
+bootstrapApplication(App, { providers: [provideLcTheme({ defaultMode: 'system' })] });
+
+inject(LcTheme).setMode('dark'); // 'light' | 'dark' | 'system', remembered in localStorage
+```
+
+Or set it by hand: `class="lc-dark"` / `class="lc-light"` on any element forces that subtree.
+
+## Colors on components
+
+Components take a `color` input: `primary` (ink), `secondary` (mauve), `tertiary` (honey),
+`success` (sage), `error` (coral) or `neutral`. The palette is fixed; to adjust it, override the
+CSS variables:
+
+```css
+:root {
+  --lc-primary: light-dark(#30506c, #d0e9f4);
+}
+```
+
+## Translating strings
+
+Built-in labels (close, paginator, calendar…) live in `LcIntl`:
+
+```ts
+import { provideLcIntl } from '@xutyxd/lucernario/core';
+
+providers: [provideLcIntl({ close: 'Cerrar', itemsPerPage: 'Elementos por página' })];
+```
+
+## Entry points
+
+| Group | Entry points |
+| --- | --- |
+| Foundations | `core` (theme, intl, option, date adapter), `icon`, `divider` |
+| Actions | `button`, `clipboard`, `badge` |
+| Forms | `form-field`, `input`, `select`, `autocomplete`, `chips`, `checkbox`, `radio`, `slide-toggle`, `button-toggle`, `slider`, `datepicker`, `otp-input` |
+| Layout & navigation | `card`, `toolbar`, `tabs`, `menu`, `sidenav`, `stepper`, `paginator`, `list`, `expansion`, `tree` |
+| Files | `tag`, `folder`, `parts`, `dropzone` |
+| Data | `table`, `sort` |
+| Feedback & overlays | `alert`, `progress-bar`, `progress-spinner`, `meter`, `dialog`, `bottom-sheet`, `snackbar`, `tooltip` |

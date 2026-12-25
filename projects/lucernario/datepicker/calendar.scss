@@ -1,0 +1,125 @@
+@use '../styles/mixins' as lc;
+
+.lc-calendar {
+  display: block;
+  width: 316px;
+  box-sizing: border-box;
+  padding: 12px var(--lc-space-md) var(--lc-space-md);
+  color: var(--lc-on-surface);
+}
+
+.lc-calendar__header {
+  display: flex;
+  align-items: center;
+  gap: var(--lc-space-xs);
+  margin-bottom: var(--lc-space-sm);
+}
+
+.lc-calendar__spacer {
+  flex: 1;
+}
+
+.lc-calendar__period,
+.lc-calendar__nav {
+  @include lc.button-reset;
+  @include lc.focus-ring(1px);
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  height: 34px;
+  border-radius: 17px;
+  color: var(--lc-on-surface);
+
+  &:hover:not(:disabled) {
+    background: var(--lc-surface-container-high);
+  }
+  &:disabled {
+    @include lc.disabled;
+  }
+}
+
+.lc-calendar__period {
+  padding: 0 12px;
+  @include lc.type(label-lg);
+  @include lc.tabular;
+
+  &::first-letter {
+    text-transform: uppercase;
+  }
+}
+
+.lc-calendar__nav {
+  justify-content: center;
+  width: 34px;
+}
+
+.lc-calendar__live {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.lc-calendar__table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 2px;
+  table-layout: fixed;
+
+  th {
+    padding: 0 0 var(--lc-space-xs);
+    @include lc.caption;
+    text-align: center;
+  }
+
+  td {
+    padding: 0;
+  }
+}
+
+.lc-calendar__cell {
+  @include lc.button-reset;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 48px;
+  border-radius: var(--lc-radius);
+  @include lc.type(body-md);
+  @include lc.tabular;
+  color: var(--lc-on-surface);
+  outline: none;
+  transition: background-color var(--lc-motion-press);
+
+  .lc-calendar--month & {
+    height: 38px;
+    border-radius: 19px;
+  }
+
+  &:hover:not([aria-disabled]) {
+    background: var(--lc-surface-container-high);
+  }
+
+  &--today {
+    box-shadow: inset 0 0 0 1px var(--lc-outline);
+  }
+
+  &--selected,
+  &--selected:hover:not([aria-disabled]) {
+    background: var(--lc-primary);
+    color: var(--lc-on-primary);
+    box-shadow: none;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--lc-focus);
+    outline-offset: 1px;
+  }
+
+  &[aria-disabled] {
+    opacity: 0.35;
+    cursor: not-allowed;
+  }
+}

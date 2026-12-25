@@ -1,0 +1,52 @@
+@use '../styles/mixins' as lc;
+
+.lc-sort-header {
+  padding-inline-end: var(--lc-space-sm);
+}
+
+.lc-sort-header__button {
+  @include lc.button-reset;
+  @include lc.focus-ring(2px);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--lc-space-xs);
+  margin: -3px -8px;
+  padding: 3px 8px;
+  border-radius: var(--lc-radius-xs);
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+  white-space: nowrap;
+
+  &:hover:not(:disabled) {
+    color: var(--lc-on-surface);
+  }
+
+  &:disabled {
+    cursor: default;
+  }
+
+  .lc-sort-header--end & {
+    flex-direction: row-reverse;
+  }
+}
+
+.lc-sort-header__arrow {
+  opacity: 0;
+  transition:
+    opacity var(--lc-motion-switch),
+    transform var(--lc-motion-switch);
+
+  .lc-sort-header__button:hover:not(:disabled) &,
+  .lc-sort-header__button:focus-visible & {
+    opacity: 0.45;
+  }
+
+  .lc-sort-header--sorted & {
+    opacity: 1 !important;
+  }
+}
+
+.lc-sort-header--sorted {
+  color: var(--lc-on-surface);
+}

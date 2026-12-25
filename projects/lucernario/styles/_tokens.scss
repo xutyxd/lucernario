@@ -1,0 +1,196 @@
+@use 'sass:list';
+@use 'sass:map';
+
+// Design tokens of Lucernario, exposed as CSS custom properties.
+// The scene is always the same: light comes in through a skylight and falls on milky glass.
+// `light` is midday and `dark` is dusk, never black. Every color is declared with `light-dark()`,
+// so the `color-scheme` of the element that *uses* the token decides the value. That is what makes
+// `.lc-dark` work on any subtree.
+
+$_type-scale: (
+  display-lg: (display, 42px, 50px, 300, -0.02em),
+  display-lg-mobile: (display, 32px, 40px, 300, -0.015em),
+  headline-lg: (display, 28px, 36px, 300, -0.01em),
+  headline-md: (display, 20px, 28px, 400, 0),
+  title-md: (body, 16px, 24px, 500, 0),
+  body-md: (body, 14px, 21px, 400, 0),
+  body-sm: (body, 13px, 19px, 400, 0),
+  label-lg: (body, 14px, 20px, 500, 0),
+  label-md: (body, 13px, 18px, 500, 0),
+  code-lg: (code, 22px, 30px, 400, 0),
+  code-sm: (code, 13px, 19px, 400, 0),
+);
+
+/// Names of the type scale, usable with `lc.type($name)`.
+$type-names: map.keys($_type-scale);
+
+/// Light colors for user content such as tags. Low chroma and similar lightness, so none shouts.
+$hues: (
+  'sky': oklch(0.72 0.1 250),
+  'water': oklch(0.8 0.08 200),
+  'sage': oklch(0.78 0.08 160),
+  'lime': oklch(0.86 0.1 122),
+  'honey': oklch(0.87 0.1 88),
+  'peach': oklch(0.82 0.09 58),
+  'coral': oklch(0.75 0.11 26),
+  'rose': oklch(0.79 0.09 355),
+  'mauve': oklch(0.74 0.09 300),
+  'mist': oklch(0.76 0.02 240),
+);
+
+/// Color roles, usable as `color="…"` in components.
+$roles: (primary, secondary, tertiary, success, error, neutral);
+
+@function type-scale() {
+  @return $_type-scale;
+}
+
+@mixin _role($name, $accent, $light, $dark) {
+  // $light / $dark: (role, on-role, container, on-container)
+  // Dark containers are tinted glass, so they keep the tone of whatever is behind.
+  --lc-#{$name}: light-dark(#{list.nth($light, 1)}, #{list.nth($dark, 1)});
+  --lc-on-#{$name}: light-dark(#{list.nth($light, 2)}, #{list.nth($dark, 2)});
+  --lc-#{$name}-container: light-dark(#{list.nth($light, 3)}, #{list.nth($dark, 3)});
+  --lc-on-#{$name}-container: light-dark(#{list.nth($light, 4)}, #{list.nth($dark, 4)});
+  // The light itself: dots, fills of bars and glows. Same in both schemes.
+  --lc-#{$name}-accent: #{$accent};
+}
+
+@mixin tokens() {
+  :root {
+    color-scheme: light dark;
+
+    @each $name, $value in $hues {
+      --lc-hue-#{$name}: #{$value};
+    }
+
+    // Semantic roles. Primary is ink, not a hue: color belongs to the content.
+    @include _role(primary, var(--lc-hue-sky),
+      (oklch(0.42 0.06 245), #fff, oklch(0.925 0.028 245), oklch(0.36 0.06 247)),
+      (oklch(0.92 0.03 225), oklch(0.3 0.04 245), oklch(0.72 0.1 250 / 0.32), oklch(0.95 0.02 235)));
+    @include _role(secondary, var(--lc-hue-mauve),
+      (oklch(0.48 0.1 300), #fff, oklch(0.92 0.035 300), oklch(0.41 0.09 300)),
+      (oklch(0.86 0.065 300), oklch(0.29 0.05 300), oklch(0.74 0.09 300 / 0.32), oklch(0.95 0.025 300)));
+    @include _role(tertiary, var(--lc-hue-honey),
+      (oklch(0.5 0.09 72), #fff, oklch(0.94 0.05 88), oklch(0.42 0.075 70)),
+      (oklch(0.89 0.08 88), oklch(0.31 0.045 75), oklch(0.87 0.1 88 / 0.22), oklch(0.96 0.035 90)));
+    @include _role(success, var(--lc-hue-sage),
+      (oklch(0.46 0.075 165), #fff, oklch(0.93 0.04 162), oklch(0.39 0.06 165)),
+      (oklch(0.86 0.07 162), oklch(0.29 0.04 168), oklch(0.78 0.08 160 / 0.28), oklch(0.96 0.03 162)));
+    @include _role(error, var(--lc-hue-coral),
+      (oklch(0.51 0.14 24), #fff, oklch(0.93 0.035 24), oklch(0.44 0.12 24)),
+      (oklch(0.84 0.08 26), oklch(0.31 0.06 24), oklch(0.75 0.11 26 / 0.34), oklch(0.96 0.025 26)));
+
+    // The room. `--lc-sky` is the backdrop of a page; the flat color is what it fades into.
+    --lc-background: light-dark(oklch(0.945 0.014 240), oklch(0.27 0.025 250));
+    --lc-sky-top: light-dark(oklch(0.985 0.008 220), oklch(0.345 0.036 240));
+    --lc-sky: linear-gradient(180deg, var(--lc-sky-top), var(--lc-background) 720px);
+    --lc-on-background: light-dark(oklch(0.34 0.03 245), oklch(0.955 0.01 235));
+
+    // Resting surfaces: thin sheets that let the room through. They do not blur.
+    --lc-surface: var(--lc-background);
+    --lc-surface-container: light-dark(rgb(255 255 255 / 0.62), rgb(215 232 255 / 0.065));
+    --lc-surface-container-low: light-dark(rgb(70 110 165 / 0.055), rgb(10 20 38 / 0.2));
+    --lc-surface-container-high: light-dark(rgb(70 110 165 / 0.09), rgb(215 232 255 / 0.07));
+    // For what must hide its background, such as sticky headers.
+    --lc-surface-solid: light-dark(oklch(0.975 0.008 235), oklch(0.32 0.026 246));
+    --lc-on-surface: light-dark(oklch(0.34 0.03 245), oklch(0.955 0.01 235));
+    --lc-on-surface-variant: light-dark(oklch(0.5 0.027 245), oklch(0.82 0.02 238));
+    --lc-outline: light-dark(rgb(50 85 130 / 0.34), rgb(215 232 255 / 0.34));
+    --lc-outline-variant: light-dark(rgb(50 85 130 / 0.12), rgb(215 232 255 / 0.11));
+
+    // Neutral role, used by the default button and by `color="neutral"`.
+    --lc-neutral: var(--lc-on-surface);
+    --lc-on-neutral: light-dark(#fff, oklch(0.3 0.03 246));
+    --lc-neutral-container: light-dark(rgb(70 110 165 / 0.1), rgb(215 232 255 / 0.11));
+    --lc-on-neutral-container: var(--lc-on-surface);
+    --lc-neutral-accent: var(--lc-hue-mist);
+
+    --lc-soft: light-dark(rgb(255 255 255 / 0.78), rgb(215 232 255 / 0.11));
+    --lc-soft-hover: light-dark(#fff, rgb(215 232 255 / 0.17));
+
+    // Opal: the only material that blurs. Kept for what floats (menus, dialogs, notices) and folders.
+    --lc-opal: light-dark(rgb(250 252 255 / 0.76), rgb(56 75 94 / 0.76));
+    --lc-opal-blur: blur(22px) saturate(1.3);
+
+    // Light on the top edge and a wide, faint shadow below.
+    --lc-rim: light-dark(rgb(255 255 255 / 0.95), rgb(255 255 255 / 0.15));
+    --lc-shadow-tint: light-dark(rgb(45 80 125 / 0.2), rgb(5 12 25 / 0.45));
+    --lc-elevation-raised: inset 0 1px 0 var(--lc-rim), 0 14px 34px -18px var(--lc-shadow-tint);
+    --lc-elevation-float: inset 0 1px 0 var(--lc-rim), 0 2px 6px -2px var(--lc-shadow-tint),
+      0 24px 56px -20px var(--lc-shadow-tint);
+    --lc-elevation-inset: inset 0 0 0 1px var(--lc-outline-variant);
+    --lc-scrim: light-dark(rgb(70 100 140 / 0.3), rgb(8 15 28 / 0.5));
+
+    --lc-focus: light-dark(oklch(0.58 0.13 250), oklch(0.8 0.09 245));
+    --lc-focus-halo: light-dark(oklch(0.72 0.1 250 / 0.26), oklch(0.72 0.1 250 / 0.3));
+
+    // Typography.
+    --lc-font-display: 'Geologica', system-ui, sans-serif;
+    --lc-font-body: 'Geologica', system-ui, sans-serif;
+    --lc-font-code: 'DM Mono', ui-monospace, monospace;
+    @each $name, $t in $_type-scale {
+      --lc-type-#{$name}: #{list.nth($t, 4)} #{list.nth($t, 2)}/#{list.nth($t, 3)} var(--lc-font-#{list.nth($t, 1)});
+      $tracking: list.nth($t, 5);
+      @if $tracking == 0 {
+        $tracking: normal;
+      }
+      --lc-type-#{$name}-tracking: #{$tracking};
+    }
+
+    --lc-space-xs: 4px;
+    --lc-space-sm: 8px;
+    --lc-space-md: 16px;
+    --lc-space-lg: 24px;
+    --lc-space-xl: 32px;
+    --lc-space-2xl: 48px;
+
+    // Generous corners. A nested part uses the step below its container.
+    --lc-radius-xs: 7px;
+    --lc-radius-sm: 12px;
+    --lc-radius: 16px;
+    --lc-radius-md: 20px;
+    --lc-radius-lg: 26px;
+    --lc-radius-full: 9999px;
+
+    // Things settle, they do not click.
+    --lc-motion-press: 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
+    --lc-motion-switch: 280ms cubic-bezier(0.2, 0.8, 0.2, 1);
+    --lc-motion-drift: 520ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  // Scheme overrides. Put them on <html> or on any subtree.
+  .lc-light {
+    color-scheme: light;
+  }
+  .lc-dark {
+    color-scheme: dark;
+  }
+
+  // Some people need surfaces they cannot see through.
+  @media (prefers-reduced-transparency: reduce) {
+    :root {
+      --lc-opal: var(--lc-surface-solid);
+      --lc-opal-blur: none;
+      --lc-surface-container: var(--lc-surface-solid);
+    }
+  }
+
+  // Color roles mapped to the generic `--lc-c-*` variables that components consume.
+  @each $role in $roles {
+    .lc-color-#{$role} {
+      --lc-c: var(--lc-#{$role});
+      --lc-c-on: var(--lc-on-#{$role});
+      --lc-c-container: var(--lc-#{$role}-container);
+      --lc-c-on-container: var(--lc-on-#{$role}-container);
+      --lc-c-accent: var(--lc-#{$role}-accent);
+    }
+  }
+
+  // Same idea for hues: `.lc-hue-sky` sets `--lc-h`.
+  @each $name in map.keys($hues) {
+    .lc-hue-#{$name} {
+      --lc-h: var(--lc-hue-#{$name});
+    }
+  }
+}
