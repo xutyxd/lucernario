@@ -28,22 +28,69 @@
 tints, with midday and dusk as its light and dark themes. If you know Angular Material you already
 know the API: `mat-select` is `lc-select`, `MatDialog` is `LcDialog`.
 
-<a href="https://xutyxd.github.io/lucernario/?path=/story/gallery--components">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/gallery-dark.png">
-    <img alt="Gallery of Lucernario components: folders, tags, transfers, buttons, menus and form fields" src="assets/gallery-light.png" width="100%">
-  </picture>
-</a>
+<p>
+  <a href="https://xutyxd.github.io/lucernario/?path=/story/pages--vitral">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="assets/screen-dark.png">
+      <img alt="A file manager built with Lucernario: tags to filter, folders drawn as sheets of glass, an upload in parts and a form" src="assets/screen-light.png" width="100%">
+    </picture>
+  </a>
+</p>
 
 ## Features
 
-- **Broad coverage.** Forms, navigation, data tables, overlays and feedback, one entry point each.
-- **Made for files.** Tags with their own light, folders drawn with their rule, transfers in parts and
-  a dropzone that reads whole folders.
-- **Light and dark.** Follows the system, or force it with a class. Plain CSS variables and `light-dark()`.
-- **Modern Angular.** Standalone, signal inputs, OnPush and zoneless-ready.
-- **Light on the device.** Only what floats uses a real blur; everything else paints it.
-- **Self-contained.** Fonts and icons ship in the package, so there are no external requests.
+<img alt="" src="assets/hues/sky.svg" width="20" height="20" align="top"> **Broad coverage.** Forms, navigation, data tables, overlays and feedback, one entry point each.
+
+<img alt="" src="assets/hues/sage.svg" width="20" height="20" align="top"> **Made for files.** Tags with their own light, folders drawn with their rule, transfers in parts
+and a dropzone that reads whole folders.
+
+<img alt="" src="assets/hues/honey.svg" width="20" height="20" align="top"> **Light and dark.** Midday and dusk. Follows the system, or force it with a class. Plain CSS
+variables and `light-dark()`.
+
+<img alt="" src="assets/hues/coral.svg" width="20" height="20" align="top"> **Modern Angular.** Standalone, signal inputs, OnPush and zoneless-ready.
+
+<img alt="" src="assets/hues/mauve.svg" width="20" height="20" align="top"> **Light on the device.** Only what floats uses a real blur; everything else paints it.
+
+<img alt="" src="assets/hues/mist.svg" width="20" height="20" align="top"> **Self-contained.** Fonts and icons ship in the package, so there are no external requests.
+
+## Folders you can read
+
+A folder here is a rule over tags, and it is drawn with that rule: one sheet of glass per condition,
+two hues in a sheet when either will do, and an empty sheet for what is left out.
+
+<p>
+  <a href="https://xutyxd.github.io/lucernario/?path=/docs/components-folder--docs">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="assets/folders-dark.svg">
+      <img alt="Four folders and their rules: photo and travel; photo, japan and 2026; invoice, 2025 or 2026, not work; and an empty sheet for not work" src="assets/folders-light.svg" width="100%">
+    </picture>
+  </a>
+</p>
+
+```html
+<a lc-folder name="Invoices" [count]="96" description="invoice, 2025 or 2026, not work"
+   [all]="[['sage'], ['peach', 'honey']]" [none]="['mist']" routerLink="/folders/12"></a>
+```
+
+## Components
+
+<p>
+  <a href="https://xutyxd.github.io/lucernario/?path=/story/gallery--components">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="assets/gallery-dark.png">
+      <img alt="Gallery of Lucernario components: folders, tags, transfers, buttons, menus and form fields" src="assets/gallery-light.png" width="100%">
+    </picture>
+  </a>
+</p>
+
+| Group | Components |
+| --- | --- |
+| <img alt="" src="assets/hues/water.svg" width="20" height="20" align="top"> **Files** | [Folder](https://xutyxd.github.io/lucernario/?path=/docs/components-folder--docs) · [Tag](https://xutyxd.github.io/lucernario/?path=/docs/components-tag--docs) · [Parts](https://xutyxd.github.io/lucernario/?path=/docs/components-parts--docs) · [Dropzone](https://xutyxd.github.io/lucernario/?path=/docs/components-dropzone--docs) |
+| <img alt="" src="assets/hues/sky.svg" width="20" height="20" align="top"> **Actions** | [Button](https://xutyxd.github.io/lucernario/?path=/docs/components-button--docs) · [Badge & dot](https://xutyxd.github.io/lucernario/?path=/docs/components-badge-dot--docs) · [Menu](https://xutyxd.github.io/lucernario/?path=/docs/components-menu--docs) · [Icon & divider](https://xutyxd.github.io/lucernario/?path=/docs/components-icon-divider--docs) |
+| <img alt="" src="assets/hues/mauve.svg" width="20" height="20" align="top"> **Forms** | [Form field & input](https://xutyxd.github.io/lucernario/?path=/docs/components-form-field--docs) · [Select](https://xutyxd.github.io/lucernario/?path=/docs/components-select--docs) · [Autocomplete](https://xutyxd.github.io/lucernario/?path=/docs/components-autocomplete--docs) · [Chips](https://xutyxd.github.io/lucernario/?path=/docs/components-chips--docs) · [Checkbox, radio & toggles](https://xutyxd.github.io/lucernario/?path=/docs/components-selection-controls--docs) · [Slider](https://xutyxd.github.io/lucernario/?path=/docs/components-slider--docs) · [Datepicker](https://xutyxd.github.io/lucernario/?path=/docs/components-datepicker--docs) · [OTP input](https://xutyxd.github.io/lucernario/?path=/docs/components-otp-input--docs) |
+| <img alt="" src="assets/hues/sage.svg" width="20" height="20" align="top"> **Layout and navigation** | [Card](https://xutyxd.github.io/lucernario/?path=/docs/components-card--docs) · [Toolbar](https://xutyxd.github.io/lucernario/?path=/docs/components-toolbar--docs) · [Tabs](https://xutyxd.github.io/lucernario/?path=/docs/components-tabs--docs) · [Sidenav](https://xutyxd.github.io/lucernario/?path=/docs/components-sidenav--docs) · [Stepper](https://xutyxd.github.io/lucernario/?path=/docs/components-stepper--docs) · [List](https://xutyxd.github.io/lucernario/?path=/docs/components-list--docs) · [Expansion panel](https://xutyxd.github.io/lucernario/?path=/docs/components-expansion-panel--docs) · [Tree](https://xutyxd.github.io/lucernario/?path=/docs/components-tree--docs) |
+| <img alt="" src="assets/hues/honey.svg" width="20" height="20" align="top"> **Data** | [Table & sort](https://xutyxd.github.io/lucernario/?path=/docs/components-table--docs) · [Paginator](https://xutyxd.github.io/lucernario/?path=/docs/components-paginator--docs) |
+| <img alt="" src="assets/hues/coral.svg" width="20" height="20" align="top"> **Feedback and overlays** | [Dialog, drawer & bottom sheet](https://xutyxd.github.io/lucernario/?path=/docs/components-dialog--docs) · [Snack bar](https://xutyxd.github.io/lucernario/?path=/docs/components-snack-bar--docs) · [Alert](https://xutyxd.github.io/lucernario/?path=/docs/components-alert--docs) · [Progress & meter](https://xutyxd.github.io/lucernario/?path=/docs/components-progress-meter--docs) · [Tooltip](https://xutyxd.github.io/lucernario/?path=/docs/components-tooltip--docs) |
 
 ## Quick start
 
@@ -75,6 +122,16 @@ import { LcButton } from '@xutyxd/lucernario/button';
 export class Upload {}
 ```
 
+To let people choose between light and dark, and remember it:
+
+```ts
+import { LcTheme, provideLcTheme } from '@xutyxd/lucernario/core';
+
+bootstrapApplication(App, { providers: [provideLcTheme({ defaultMode: 'system' })] });
+
+inject(LcTheme).setMode('dark'); // 'light' | 'dark' | 'system'
+```
+
 Theming, dialogs, translations and the list of entry points are in the
 [package README](projects/lucernario/README.md).
 
@@ -82,13 +139,25 @@ Theming, dialogs, translations and the list of entry points are in the
 
 | | Role | Light | Used for |
 | --- | --- | --- | --- |
-| <img alt="" src="https://img.shields.io/badge/-%20-30506c?style=flat-square" height="16"> | `primary` | Ink `#30506C` | Main actions and selection. It is not a hue: color belongs to the content |
-| <img alt="" src="https://img.shields.io/badge/-%20-b39edc?style=flat-square" height="16"> | `secondary` | Mauve `#B39EDC` | A second voice, such as undo |
-| <img alt="" src="https://img.shields.io/badge/-%20-f0d186?style=flat-square" height="16"> | `tertiary` | Honey `#F0D186` | Warnings and what expires |
-| <img alt="" src="https://img.shields.io/badge/-%20-8ac8a6?style=flat-square" height="16"> | `success` | Sage `#8AC8A6` | What went well |
-| <img alt="" src="https://img.shields.io/badge/-%20-ec9289?style=flat-square" height="16"> | `error` | Coral `#EC9289` | Errors and destructive actions |
+| <img alt="" src="assets/hues/ink.svg" width="20" height="20" align="top"> | `primary` | Ink `#30506C` | Main actions and selection. It is not a hue: color belongs to the content |
+| <img alt="" src="assets/hues/mauve.svg" width="20" height="20" align="top"> | `secondary` | Mauve `#B39EDC` | A second voice, such as undo |
+| <img alt="" src="assets/hues/honey.svg" width="20" height="20" align="top"> | `tertiary` | Honey `#F0D186` | Warnings and what expires |
+| <img alt="" src="assets/hues/sage.svg" width="20" height="20" align="top"> | `success` | Sage `#8AC8A6` | What went well |
+| <img alt="" src="assets/hues/coral.svg" width="20" height="20" align="top"> | `error` | Coral `#EC9289` | Errors and destructive actions |
 
-Tags use another ten soft hues with no meaning of their own: `sky`, `water`, `sage`, `lime`, `honey`, `peach`, `coral`, `rose`, `mauve` and `mist`.
+Tags have ten soft hues of their own. They mean nothing to the interface, so people can give them
+any meaning:
+
+<p>
+  <a href="https://xutyxd.github.io/lucernario/?path=/docs/foundations--docs">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="assets/hues-dark.svg">
+      <img alt="The ten hues: sky, water, sage, lime, honey, peach, coral, rose, mauve and mist" src="assets/hues-light.svg" width="100%">
+    </picture>
+  </a>
+</p>
+
+Text meets WCAG AA contrast in both schemes.
 
 ## Development
 
@@ -127,7 +196,7 @@ its docs page, and a card in `docs/gallery.html`.
 ### Layout
 
 ```
-assets/              logo, favicon, README banners and gallery screenshots
+assets/              logo, favicon, and the pictures of this README
 projects/lucernario/
   styles/            tokens, mixins and the theme (compiled to theme.css)
   fonts/             bundled woff2 files and fonts.css

@@ -32,12 +32,14 @@ Material: `lc-select` works like `mat-select`, `LcDialog` like `MatDialog`, and 
 - Themed with CSS custom properties (`--lc-*`) and `light-dark()`, with no runtime theming code.
 - Fonts (Geologica, DM Mono, Material Symbols) are bundled, so there are no external requests.
 
-<a href="https://xutyxd.github.io/lucernario/?path=/story/gallery--components">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/xutyxd/lucernario/main/assets/gallery-dark.png">
-    <img alt="Gallery of Lucernario components: folders, tags, transfers, buttons, menus and form fields" src="https://raw.githubusercontent.com/xutyxd/lucernario/main/assets/gallery-light.png" width="100%">
-  </picture>
-</a>
+<p>
+  <a href="https://xutyxd.github.io/lucernario/?path=/story/gallery--components">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/xutyxd/lucernario/main/assets/gallery-dark.png">
+      <img alt="Gallery of Lucernario components: folders, tags, transfers, buttons, menus and form fields" src="https://raw.githubusercontent.com/xutyxd/lucernario/main/assets/gallery-light.png" width="100%">
+    </picture>
+  </a>
+</p>
 
 ## Install
 
@@ -149,6 +151,15 @@ They are `--lc-hue-{name}`, and `.lc-hue-{name}` sets `--lc-h`. `lcHueOf(text)` 
 same hue.
 
 ## Files, tags and transfers
+
+<p>
+  <a href="https://xutyxd.github.io/lucernario/?path=/docs/components-folder--docs">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/xutyxd/lucernario/main/assets/folders-dark.svg">
+      <img alt="Four folders and their rules, drawn as sheets of glass" src="https://raw.githubusercontent.com/xutyxd/lucernario/main/assets/folders-light.svg" width="100%">
+    </picture>
+  </a>
+</p>
 
 ```html
 <lc-tag hue="sky">photo</lc-tag>
