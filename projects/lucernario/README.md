@@ -10,10 +10,10 @@
 </p>
 
 <p align="center">
-  <a href="https://www.npmjs.com/package/@xutyxd/lucernario"><img alt="npm version" src="https://img.shields.io/npm/v/@xutyxd/lucernario?style=flat-square&labelColor=30506c&color=8ac8a6"></a>
-  <a href="https://github.com/xutyxd/lucernario/actions/workflows/main.yml"><img alt="Build status" src="https://img.shields.io/github/actions/workflow/status/xutyxd/lucernario/main.yml?branch=main&style=flat-square&labelColor=30506c"></a>
-  <img alt="Angular 22 or later" src="https://img.shields.io/badge/angular-22%2B-73a9e1?style=flat-square&labelColor=30506c">
-  <a href="https://github.com/xutyxd/lucernario/blob/main/LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-f0d186?style=flat-square&labelColor=30506c"></a>
+  <a href="https://www.npmjs.com/package/@xutyxd/lucernario"><img alt="npm version" src="https://img.shields.io/npm/v/@xutyxd/lucernario?style=flat-square&labelColor=195cad&color=4cd18f"></a>
+  <a href="https://github.com/xutyxd/lucernario/actions/workflows/main.yml"><img alt="Build status" src="https://img.shields.io/github/actions/workflow/status/xutyxd/lucernario/main.yml?branch=main&style=flat-square&labelColor=195cad"></a>
+  <img alt="Angular 22 or later" src="https://img.shields.io/badge/angular-22%2B-4ba3f7?style=flat-square&labelColor=195cad">
+  <a href="https://github.com/xutyxd/lucernario/blob/main/LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-fcc535?style=flat-square&labelColor=195cad"></a>
 </p>
 
 <p align="center">
@@ -24,7 +24,7 @@
 </p>
 
 Angular components where light falls on milky glass, built on `@angular/cdk`: translucent sheets,
-generous corners and soft tints, with light and dark mode out of the box. The API follows Angular
+generous corners and vivid tints, with light and dark mode out of the box. The API follows Angular
 Material: `lc-select` works like `mat-select`, `LcDialog` like `MatDialog`, and so on.
 
 - Angular 22+, standalone, signals, zoneless-ready, OnPush.
@@ -132,12 +132,12 @@ inject(LcTheme).setMode('dark'); // 'light' | 'dark' | 'system'
 
 ## Color
 
-Components take `color="primary | secondary | tertiary | success | error | neutral"` (ink, mauve,
+Components take `color="primary | secondary | tertiary | success | error | neutral"` (cobalt, mauve,
 honey, sage, coral, graphite). The palette is fixed, but you can override any token:
 
 ```css
 :root {
-  --lc-primary: light-dark(#30506c, #d0e9f4);
+  --lc-primary: light-dark(#195cad, #9fdafd);
   --lc-radius: 10px;
 }
 ```

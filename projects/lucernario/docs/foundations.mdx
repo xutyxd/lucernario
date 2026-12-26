@@ -11,8 +11,8 @@ compare.
 
 ## Color roles
 
-The interface has almost no color of its own: `primary` is ink. Color is kept for content and for
-the few states that need it. Each role has `--lc-{role}`, `--lc-on-{role}`, `--lc-{role}-container`,
+The interface has little color of its own: `primary` is a deep cobalt, for main actions and
+selection. The brightest color is kept for content and for the few states that need it. Each role has `--lc-{role}`, `--lc-on-{role}`, `--lc-{role}-container`,
 `--lc-on-{role}-container` and `--lc-{role}-accent`.
 
 <ColorPalette>
@@ -20,7 +20,7 @@ the few states that need it. Each role has `--lc-{role}`, `--lc-on-{role}`, `--l
     <ColorItem
       key={role}
       title={role}
-      subtitle={{ primary: 'Ink', secondary: 'Mauve', tertiary: 'Honey', success: 'Sage', error: 'Coral', neutral: 'Graphite' }[role]}
+      subtitle={{ primary: 'Cobalt', secondary: 'Mauve', tertiary: 'Honey', success: 'Sage', error: 'Coral', neutral: 'Graphite' }[role]}
       colors={{
         [role]: `var(--lc-${role})`,
         container: `var(--lc-${role}-container)`,
@@ -33,8 +33,8 @@ the few states that need it. Each role has `--lc-{role}`, `--lc-on-{role}`, `--l
 
 ## Hues
 
-Ten soft lights for what people classify, such as tags. They mean nothing to the interface, and they
-have a similar lightness so none shouts. Always write the name next to them: color alone is not
+Ten vivid lights for what people classify, such as tags, like the panes of a stained glass window.
+They mean nothing to the interface, and text on them is always dark. Always write the name next to them: color alone is not
 enough. `lcHueOf(text)` gives a text always the same hue.
 
 <ColorPalette>

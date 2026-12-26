@@ -2,7 +2,7 @@
 
 .lc-sheets {
   // The glass itself, before any color goes through it.
-  --lc-sheet-glass: light-dark(oklch(0.985 0.006 235), oklch(0.37 0.03 245));
+  --lc-sheet-glass: light-dark(oklch(0.985 0.007 235), oklch(0.42 0.06 255));
   position: relative;
   display: block;
   height: var(--lc-sheets-height, 140px);
@@ -32,8 +32,8 @@
     ),
     linear-gradient(
       150deg,
-      color-mix(in oklab, var(--lc-sheet-from) 70%, var(--lc-sheet-glass)),
-      color-mix(in oklab, var(--lc-sheet-to) 48%, var(--lc-sheet-glass))
+      color-mix(in oklab, var(--lc-sheet-from) 88%, var(--lc-sheet-glass)),
+      color-mix(in oklab, var(--lc-sheet-to) 66%, var(--lc-sheet-glass))
     );
   box-shadow:
     inset 0 1.5px 0 light-dark(rgb(255 255 255 / 0.55), rgb(255 255 255 / 0.28)),

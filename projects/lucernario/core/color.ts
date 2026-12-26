@@ -1,6 +1,6 @@
 /**
  * Semantic color of a component.
- * `primary` ink · `secondary` mauve · `tertiary` honey · `success` sage · `error` coral · `neutral`.
+ * `primary` cobalt · `secondary` mauve · `tertiary` honey · `success` sage · `error` coral · `neutral`.
  */
 export type LcColor = 'primary' | 'secondary' | 'tertiary' | 'success' | 'error' | 'neutral';
 

@@ -15,7 +15,9 @@
   box-sizing: border-box;
   border: 0;
   border-radius: var(--lc-radius-full);
-  background: color-mix(in oklab, var(--lc-h) 28%, transparent);
+  // At dusk the text is light, so the tint gets deeper instead of brighter.
+  --_tint: light-dark(var(--lc-h), oklch(from var(--lc-h) calc(l - 0.2) c h));
+  background: color-mix(in oklab, var(--_tint) 38%, transparent);
   color: var(--lc-on-surface);
   text-decoration: none;
   vertical-align: middle;
@@ -40,7 +42,7 @@
     -webkit-tap-highlight-color: transparent;
 
     &:hover:not(:disabled) {
-      background: color-mix(in oklab, var(--lc-h) 36%, transparent);
+      background: color-mix(in oklab, var(--_tint) 48%, transparent);
     }
     &:disabled {
       @include lc.disabled;

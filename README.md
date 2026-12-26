@@ -10,10 +10,10 @@
 </p>
 
 <p align="center">
-  <a href="https://www.npmjs.com/package/@xutyxd/lucernario"><img alt="npm version" src="https://img.shields.io/npm/v/@xutyxd/lucernario?style=flat-square&labelColor=30506c&color=8ac8a6"></a>
-  <a href="https://github.com/xutyxd/lucernario/actions/workflows/main.yml"><img alt="Build status" src="https://img.shields.io/github/actions/workflow/status/xutyxd/lucernario/main.yml?branch=main&style=flat-square&labelColor=30506c"></a>
-  <img alt="Angular 22 or later" src="https://img.shields.io/badge/angular-22%2B-73a9e1?style=flat-square&labelColor=30506c">
-  <a href="https://github.com/xutyxd/lucernario/blob/main/LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-f0d186?style=flat-square&labelColor=30506c"></a>
+  <a href="https://www.npmjs.com/package/@xutyxd/lucernario"><img alt="npm version" src="https://img.shields.io/npm/v/@xutyxd/lucernario?style=flat-square&labelColor=195cad&color=4cd18f"></a>
+  <a href="https://github.com/xutyxd/lucernario/actions/workflows/main.yml"><img alt="Build status" src="https://img.shields.io/github/actions/workflow/status/xutyxd/lucernario/main.yml?branch=main&style=flat-square&labelColor=195cad"></a>
+  <img alt="Angular 22 or later" src="https://img.shields.io/badge/angular-22%2B-4ba3f7?style=flat-square&labelColor=195cad">
+  <a href="https://github.com/xutyxd/lucernario/blob/main/LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-fcc535?style=flat-square&labelColor=195cad"></a>
 </p>
 
 <p align="center">
@@ -24,7 +24,7 @@
 </p>
 
 **Lucernario** is the Spanish word for a skylight. It is an Angular component library on top of
-`@angular/cdk` where light falls on milky glass: translucent sheets, generous corners and soft
+`@angular/cdk` where light falls on milky glass: translucent sheets, generous corners and vivid
 tints, with midday and dusk as its light and dark themes. If you know Angular Material you already
 know the API: `mat-select` is `lc-select`, `MatDialog` is `LcDialog`.
 
@@ -139,13 +139,13 @@ Theming, dialogs, translations and the list of entry points are in the
 
 | | Role | Light | Used for |
 | --- | --- | --- | --- |
-| <img alt="" src="assets/hues/ink.svg" width="20" height="20" align="top"> | `primary` | Ink `#30506C` | Main actions and selection. It is not a hue: color belongs to the content |
-| <img alt="" src="assets/hues/mauve.svg" width="20" height="20" align="top"> | `secondary` | Mauve `#B39EDC` | A second voice, such as undo |
-| <img alt="" src="assets/hues/honey.svg" width="20" height="20" align="top"> | `tertiary` | Honey `#F0D186` | Warnings and what expires |
-| <img alt="" src="assets/hues/sage.svg" width="20" height="20" align="top"> | `success` | Sage `#8AC8A6` | What went well |
-| <img alt="" src="assets/hues/coral.svg" width="20" height="20" align="top"> | `error` | Coral `#EC9289` | Errors and destructive actions |
+| <img alt="" src="assets/hues/cobalt.svg" width="20" height="20" align="top"> | `primary` | Cobalt `#195CAD` | Main actions and selection. Deeper than the hues, which belong to the content |
+| <img alt="" src="assets/hues/mauve.svg" width="20" height="20" align="top"> | `secondary` | Mauve `#AB81EF` | A second voice, such as undo |
+| <img alt="" src="assets/hues/honey.svg" width="20" height="20" align="top"> | `tertiary` | Honey `#FCC535` | Warnings and what expires |
+| <img alt="" src="assets/hues/sage.svg" width="20" height="20" align="top"> | `success` | Sage `#4CD18F` | What went well |
+| <img alt="" src="assets/hues/coral.svg" width="20" height="20" align="top"> | `error` | Coral `#F66D67` | Errors and destructive actions |
 
-Tags have ten soft hues of their own. They mean nothing to the interface, so people can give them
+Tags have ten vivid hues of their own. They mean nothing to the interface, so people can give them
 any meaning:
 
 <p>
