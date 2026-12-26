@@ -58,6 +58,8 @@ const WIDTHS: Record<LcDialogVariant, string> = {
   styleUrl: 'dialog.scss',
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
+  // Without it Angular takes every style loader for the same component, and only loads the first
+  host: { 'lc-dialog-styles': '' },
 })
 export class _LcDialogStyles {}
 

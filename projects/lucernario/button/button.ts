@@ -131,5 +131,7 @@ export function lcButtonClasses(options: {
   styleUrl: 'button.scss',
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
+  // Without it Angular takes every style loader for the same component, and only loads the first
+  host: { 'lc-button-styles': '' },
 })
 export class _LcButtonStyles {}

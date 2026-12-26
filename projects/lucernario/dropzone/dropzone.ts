@@ -19,6 +19,8 @@ import { LcDroppedFile, lcAccepts, lcReadDrop } from './dropped-files';
   styleUrl: 'dropzone.scss',
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
+  // Without it Angular takes every style loader for the same component, and only loads the first
+  host: { 'lc-drop-target-styles': '' },
 })
 export class _LcDropTargetStyles {}
 
